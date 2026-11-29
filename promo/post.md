@@ -1,116 +1,60 @@
-# Selayu launch post kit
+# Selayu launch posts
 
-Replace `[LINK]` with the download link before posting.
-Files: `selayu-promo.mp4` (video) · `cover.jpg` (thumbnail) · `../dist/Selayu-1.1.0-arm64.apk` (app)
+Two posts: **1. Introduction** (with the video), then **2. Inspiration** (the story).
+Attach `dist/Selayu-1.1.0-arm64.apk` where the platform allows files (Telegram). Everywhere else, the GitHub link at the bottom is the download.
 
----
-
-## TikTok / Instagram Reels / YouTube Shorts
-
-Keep it short. The video does the explaining.
-
-```
-ሰላዩ ማነው? 🕵️ ከጓደኞቻችሁ ጋር በአንድ ስልክ የምትጫወቱት አዲስ የአማርኛ ጨዋታ!
-
-Who's the spy? A new Amharic party game for 3–24 friends on one phone.
-
-✅ አማርኛ & English
-✅ ያለ ኢንተርኔት ይሰራል · Works offline
-✅ በነፃ · Free
-
-📲 Android: [LINK]
-
-#ሰላዩ #Selayu #EthiopianTikTok #Amharic #Habesha #PartyGame #GameNight #Ethiopia #AddisAbaba
-```
-
-On-screen text to add in the app (optional): **ሰላዩ ማነው? 👀**
-Instagram: put the link in your bio or a Story link sticker, since Reels captions can't hold clickable links.
+GitHub release: https://github.com/eyuBirhanu/selayu/releases/latest
 
 ---
 
-## Telegram (channel or groups)
-
-Telegram allows the APK itself, so attach the file directly under the video.
-
-```
-🎉 ሰላዩ · Selayu — አዲስ የአማርኛ የፓርቲ ጨዋታ
-
-ከ3 እስከ 24 ተጫዋቾች በአንድ ስልክ ይጫወታሉ። ሁሉም ተመሳሳይ ሚስጥራዊ ቃል ያገኛል… ከሰላዩ በስተቀር! ፍንጭ እየሰጣችሁ ሰላዩን ፈልጉ።
-
-🃏 144 ቃላት በ9 ምድቦች (ምግብ፣ ቦታዎች፣ የኢትዮጵያ ባህል…)
-🌍 አማርኛ እና English
-📴 ያለ ኢንተርኔት ይሰራል
-🔒 ማስታወቂያ የለውም፣ መረጃ አይሰበስብም
-
-📲 ለመጫን፦ ከታች ያለውን ፋይል ያውርዱ → ይክፈቱት → "Install unknown apps" ሲጠይቅ ይፍቀዱ።
-
-Made by Eyu Birhanu
-```
-
----
-
-## Facebook
+## Post 1 · Introduction (with `selayu-promo.mp4`, cover `cover.jpg`)
 
 ```
 ሰላዩ ማነው? 🕵️
 
-I built Selayu (ሰላዩ), a free Amharic party game for 3–24 friends sharing one phone.
+ሰላዩ (Selayu): በአንድ ስልክ ከ3 እስከ 24 ጓደኞች የሚጫወቱት አዲስ የአማርኛ የፓርቲ ጨዋታ።
 
-Everyone gets the same secret word, except the spy. Players take turns giving clues, then vote to catch the spy.
+ሁሉም ተጫዋች ተመሳሳይ ሚስጥራዊ ቃል ያገኛል… ከሰላዩ በስተቀር! በየተራ ፍንጭ ይሰጣሉ፣ ከዚያ ሰላዩን ይጠቁማሉ።
 
-• Amharic and English, with 144 words in 9 categories, including Ethiopian food and culture
-• Works fully offline
-• No ads, no accounts, no data collection
+🃏 144 ቃላት በ9 ምድቦች
+🌍 አማርኛ እና English
+📴 ያለ ኢንተርኔት ይሰራል
+🆓 በነፃ፣ ማስታወቂያ የለውም
 
-📲 Download for Android: [LINK]
+Selayu is a free Amharic spy party game for 3–24 friends on one phone. It works offline, with no ads.
 
-Try it at your next ቡና or family gathering and tell me who the best spy was 😄
+📲 Android APK: attached below
+🔗 GitHub: https://github.com/eyuBirhanu/selayu/releases/latest
 
-#ሰላዩ #Selayu #Ethiopia #Amharic #GameNight
+#ሰላዩ #Selayu #Amharic #Ethiopia #PartyGame #GameNight
 ```
 
 ---
 
-## LinkedIn
+## Post 2 · Inspiration
 
 ```
-I just shipped Selayu (ሰላዩ), a free Amharic–English party game for Android. 🇪🇹
+ይህን ጨዋታ ለምን ሰራሁት? 💭
 
-The idea: 3–24 friends share one phone. Everyone sees the same secret word except the spies, who have to bluff through a round of clues before the group votes.
+በግቢያችን ተማሪዎች ይህን ጨዋታ ሲጫወቱ አያለሁ፤ ግን ቃላቱ በእንግሊዝኛ ስለሆኑ ብዙዎች ይቸገሩ ነበር። ሁሉም ሰው እያንዳንዱን የእንግሊዝኛ ቃል አያውቅም፣ ጨዋታው ደግሞ ቃሉን ካላወቃችሁ አይሰራም።
 
-A few things I cared about while building it:
-• Fully bilingual. Each of the 144 words has an Amharic and an English version, and you can switch mid-game.
-• Privacy by design. No accounts, no network calls, and screenshots are blocked while a secret word is on screen.
-• Offline-first, so it works at a gathering with no data.
-• Built with Flutter, and the core game logic is covered by tests.
+ስለዚህ የአማርኛ እትሙን ሰራሁ። እንጀራ፣ ጀበና፣ ጥምቀት፣ ባጃጅ… የምናውቃቸው ቃላት፣ በራሳችን ቋንቋ። 🇪🇹
 
-📲 Try it: [LINK]
+Why I built this: on my campus, I watched students struggle to play this game because the words were in English, and not everyone knows every English word. So I built an Amharic edition, with words we all know in our own language.
 
-Feedback is welcome, especially word suggestions for the next update.
+በሚቀጥለው ስብሰባችሁ ሞክሩት፣ ማን ምርጥ ሰላይ እንደነበር ንገሩኝ 😄
 
-#Flutter #MobileDevelopment #Ethiopia #Amharic #IndieDev #GameDev
-```
+📲 Android APK: attached below
+🔗 GitHub: https://github.com/eyuBirhanu/selayu/releases/latest
 
----
-
-## X / Twitter
-
-```
-I made ሰላዩ (Selayu): a free Amharic party game for 3–24 friends on one phone. 🕵️
-
-Everyone gets the same word… except the spy.
-
-🇪🇹 Amharic + English · 📴 offline · free
-
-Android: [LINK]
+#ሰላዩ #Selayu #Amharic #Ethiopia #BuiltInEthiopia
 ```
 
 ---
 
-## Posting tips
+## Platform notes
 
-1. **Pin a comment** with the link and a one-line install guide. On TikTok and Instagram, comments get read more than captions.
-2. **Post at evening peak**, around 7–9 pm East Africa Time, or on weekends when people plan gatherings.
-3. **Reply to the first comments quickly.** Early engagement decides how far the video travels.
-4. **Ask a question** to get comments: "ምን ምድብ እንጨምር? Which category should we add next?"
-5. **Follow up:** a 10-second clip of real friends playing a round usually beats any ad. Record one at your next gathering.
+- **Telegram:** attach the APK file directly under each post. Add a one-line install hint: ፋይሉን ይክፈቱ → "Install unknown apps" ሲጠይቅ ይፍቀዱ።
+- **TikTok / Reels / Shorts:** post 1 only, with the video. Captions can't hold clickable links, so put the GitHub link in your bio or a pinned comment.
+- **Facebook / LinkedIn:** post both. Paste the GitHub link as-is; it previews with the repo card.
+- **Timing:** post 1 first, then post 2 a day later so each gets its own reach. Evenings around 7–9 pm East Africa Time work best.
