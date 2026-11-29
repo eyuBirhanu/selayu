@@ -1,0 +1,34 @@
+name: selayu
+description: An Amharic pass-and-play hidden-word party game.
+publish_to: none
+version: 1.1.0+11
+
+environment:
+  sdk: ^3.12.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
+  package_info_plus: ^9.0.0
+  shared_preferences: ^2.5.5
+  url_launcher: ^6.3.2
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+flutter:
+  generate: true
+  uses-material-design: true
+  config:
+    enable-web: true
+  assets:
+    - assets/fonts/OFL.txt
+  fonts:
+    - family: Noto Sans Ethiopic
+      fonts:
+        - asset: assets/fonts/NotoSansEthiopic.ttf

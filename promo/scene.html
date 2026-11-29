@@ -1,0 +1,198 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: Ethiopic; src: url(NotoSansEthiopic.ttf); font-weight: 100 900; }
+  :root { --forest:#184D3C; --deep:#103A2D; --paper:#F7F4EB; --cream:#FFE9AB; --ochre:#F5C55C; --brick:#AB4B39; --gold:#FFC554; --plum:#30253E; }
+  * { margin:0; box-sizing:border-box; }
+  html, body { width:1080px; height:1920px; overflow:hidden; background:var(--forest); font-family: Ethiopic, sans-serif; }
+  #stage { position:absolute; inset:0; overflow:hidden;
+    background: radial-gradient(1200px 900px at 50% 38%, #22604B 0%, var(--forest) 55%, var(--deep) 100%); }
+  .rings { position:absolute; left:50%; top:46%; width:0; height:0; }
+  .rings i { position:absolute; border:1.5px solid rgba(255,233,171,.07); border-radius:50%; transform:translate(-50%,-50%); }
+  .spark { position:absolute; width:26px; height:26px; }
+  .abs { position:absolute; left:0; right:0; text-align:center; }
+  #caption { top:120px; height:220px; }
+  .cap { position:absolute; left:60px; right:60px; top:0; text-align:center; }
+  .cap .am { color:var(--cream); font-size:66px; font-weight:800; line-height:1.25; }
+  .cap .en { color:#DCE9DF; font-size:40px; font-weight:500; margin-top:10px; letter-spacing:.3px; }
+  #phone { position:absolute; left:50%; top:360px; width:676px; height:1373px; margin-left:-338px;
+    border-radius:78px; background:#0E1F1A; padding:18px;
+    box-shadow: 0 60px 120px rgba(0,0,0,.45), inset 0 0 0 3px rgba(255,255,255,.06); }
+  #screen { position:relative; width:640px; height:1337px; border-radius:62px; overflow:hidden; background:var(--paper); }
+  .shot { position:absolute; left:0; top:-49px; width:640px; height:1386px; background-size:640px 1386px; }
+  #card { position:absolute; left:31px; width:578px; top:251px; height:529px; transform-style:preserve-3d; }
+  #card div { position:absolute; inset:0; background-size:640px 1386px; backface-visibility:hidden; }
+  .tap { position:absolute; width:120px; height:120px; margin:-60px 0 0 -60px; border-radius:50%;
+    border:6px solid rgba(24,77,60,.55); background:rgba(24,77,60,.18); }
+  #intro, #outro { position:absolute; inset:0; }
+  .title { color:var(--cream); font-weight:900; }
+  .chip { display:inline-block; padding:18px 34px; margin:10px; border-radius:60px;
+    background:rgba(255,233,171,.12); border:2px solid rgba(255,233,171,.35); color:var(--cream); font-size:38px; font-weight:700; }
+  #cta { display:inline-block; padding:30px 64px; border-radius:80px; background:var(--gold); color:var(--plum);
+    font-size:48px; font-weight:900; box-shadow:0 24px 60px rgba(0,0,0,.35); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="rings" id="rings"></div>
+  <div id="sparks"></div>
+
+  <div id="intro">
+    <div id="introLogo" style="position:absolute;left:50%;top:560px;width:300px;height:300px;margin-left:-150px"></div>
+    <div id="introTitle" class="abs title" style="top:900px;font-size:170px">ሰላዩ</div>
+    <div id="introTag" class="abs" style="top:1140px">
+      <div style="color:var(--cream);font-size:62px;font-weight:800">ሰላዩ ማነው?</div>
+      <div style="color:#DCE9DF;font-size:44px;margin-top:10px">Who's the spy?</div>
+    </div>
+  </div>
+
+  <div id="caption" class="abs"></div>
+
+  <div id="phone">
+    <div id="screen">
+      <div class="shot" id="shotA"></div>
+      <div class="shot" id="shotB"></div>
+      <div id="hole" style="position:absolute;left:31px;width:578px;top:251px;height:529px;background:var(--paper)"></div>
+      <div id="card"><div id="cardFront"></div><div id="cardBack"></div></div>
+      <div class="tap" id="tap"></div>
+    </div>
+  </div>
+
+  <div id="outro">
+    <div id="outLogo" style="position:absolute;left:50%;top:330px;width:250px;height:250px;margin-left:-125px"></div>
+    <div id="outTitle" class="abs title" style="top:620px;font-size:150px">ሰላዩ</div>
+    <div id="outSub" class="abs" style="top:850px;color:#DCE9DF;font-size:46px">Selayu · The spy party game</div>
+    <div id="chips" class="abs" style="top:1010px;padding:0 70px">
+      <span class="chip">አማርኛ &amp; English</span>
+      <span class="chip">3–24 ተጫዋቾች · players</span>
+      <span class="chip">ያለ ኢንተርኔት · Offline</span>
+      <span class="chip">144 ቃላት · words</span>
+    </div>
+    <div class="abs" style="top:1460px"><span id="cta">በነፃ ያውርዱ · Free download</span></div>
+  </div>
+</div>
+
+<script>
+// ---------- artwork ----------
+const pot = `<svg viewBox="0 0 100 100" width="100%" height="100%"><rect width="100" height="100" rx="25" fill="#FFC554"/>
+<path d="M58 45 C83 27 92 56 68 66" fill="none" stroke="#30253E" stroke-width="6.5" stroke-linecap="round"/>
+<path d="M41 25 L57 23 C54 33 55 40 62 46 C71 52 77 60 74 70 C72 81 62 88 49 87 C35 86 26 78 25 67 C24 60 26 55 29 52 L13 37 Q12 35 15 35 L22 36 L36 46 C46 41 46 33 41 25Z" fill="#30253E"/>
+<path d="M38 25 Q38 21 45 19 Q45 13 49 13 Q53 13 53 18 Q59 18 60 22 L60 24 L39 27Z" fill="#30253E"/>
+<line x1="40.5" y1="26" x2="58.5" y2="23.5" stroke="#FFC554" stroke-width="2"/>
+<path d="M27 60 C39 59 57 55 72 54 L71 62 Q64 72 52 64 Q46 74 35 69Z" fill="#FFEFC8"/>
+<path d="M33 62 L45 61 Q41 68 33 62Z" fill="#30253E"/><path d="M56 60 L67 56.8 Q65 64 56 60Z" fill="#30253E"/>
+<path d="M38 78 Q48 84 58 79" fill="none" stroke="#C95B43" stroke-width="2.2" stroke-linecap="round"/></svg>`;
+introLogo.innerHTML = pot; outLogo.innerHTML = pot;
+for (let r = 260; r < 1400; r += 120) { const i = document.createElement('i'); i.style.width = i.style.height = r*2+'px'; rings.appendChild(i); }
+const star = c => `<svg viewBox="-10 -10 20 20" width="100%" height="100%"><path d="M0 -10 L2.2 -2.8 10 0 2.2 2.8 0 10 -2.2 2.8 -10 0 -2.2 -2.8Z" fill="${c}"/></svg>`;
+const sparkSpec = [[120,300,1.2,'#FFE9AB'],[930,420,.8,'#F5C55C'],[160,1500,.9,'#F5C55C'],[950,1600,1.3,'#FFE9AB'],[80,900,.6,'#FFE9AB'],[1000,1050,.7,'#FFE9AB'],[540,1820,.8,'#F5C55C']];
+const sparkEls = sparkSpec.map(([x,y,s,c]) => { const d = document.createElement('div'); d.className='spark'; d.innerHTML = star(c);
+  d.style.left = x+'px'; d.style.top = y+'px'; sparks.appendChild(d); return d; });
+
+// ---------- timing helpers ----------
+const clamp = (v,a=0,b=1) => Math.min(b, Math.max(a, v));
+const seg = (t,a,b) => clamp((t-a)/(b-a));
+const outCubic = x => 1 - Math.pow(1-x, 3);
+const inOutCubic = x => x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x+2, 3)/2;
+const outBack = x => { const c1=1.70158, c3=c1+1; return 1 + c3*Math.pow(x-1,3) + c1*Math.pow(x-1,2); };
+const outElastic = x => x===0||x===1 ? x : Math.pow(2,-10*x)*Math.sin((x*10-.75)*(2*Math.PI)/3)+1;
+const fadeWin = (t,a,b,f=.35) => Math.min(seg(t,a,a+f), 1-seg(t,b-f,b));
+
+// ---------- screen schedule ----------
+const S = n => `url(shots/${n}.png)`;
+const screens = [ // [start, image]
+  [0,'01-lobby'],[7.5,'02-cards'],[9.0,'03-covered'],[10.45,'04-word'],[12.55,'05-spy'],
+  [14.2,'07-clues'],[16.6,'08-vote'],[19.0,'09-result']];
+const captions = [
+  [3.6, 7.4, 'ከ3 እስከ 24 ተጫዋቾች', '3 to 24 players'],
+  [7.5, 10.3, 'ሁሉም ተጫዋች ካርዱን በሚስጥር ያያል', 'Each player sees their card in secret'],
+  [10.4, 12.4, 'ሁሉም ተመሳሳይ ቃል ያገኛል…', 'Everyone gets the same word…'],
+  [12.5, 14.1, '…ከሰላዩ በስተቀር!', '…except the spy!'],
+  [14.2, 16.5, 'በየተራ አንድ ፍንጭ ይሰጣሉ', 'Players take turns giving one clue'],
+  [16.6, 18.9, 'ሰላዩን ይጠቁማሉ', 'Everyone votes for the spy'],
+  [19.0, 22.7, 'ሰላዩ ተገኘ!', 'The spy is caught!'],
+];
+const taps = [[8.55,290,676],[9.75,540,952],[17.4,621,632],[18.4,540,2214]];
+const sx = x => x/1080*640, sy = y => (y-83)/2257*1337;
+caption.innerHTML = captions.map((c,i) => `<div class="cap" id="cap${i}"><div class="am">${c[2]}</div><div class="en">${c[3]}</div></div>`).join('');
+cardFront.style.backgroundImage = S('03-covered');
+const cardCrop = el => { el.style.backgroundPosition = "-31px -300px"; };
+[cardFront, cardBack].forEach(cardCrop);
+
+function render(t) {
+  // ambient motion
+  rings.style.transform = `scale(${1 + .03*Math.sin(t*.8)})`;
+  sparkEls.forEach((d,i) => { const p = sparkSpec[i];
+    d.style.transform = `translateY(${Math.sin(t*1.3+i)*14}px) scale(${p[2]*(.8+.25*Math.sin(t*2+i*1.7))}) rotate(${t*20+i*30}deg)`;
+    d.style.opacity = .55 + .45*Math.sin(t*1.7+i); });
+
+  // intro 0 – 3.5
+  const introOut = seg(t,3.0,3.5);
+  intro.style.opacity = 1 - introOut;
+  introLogo.style.transform = `scale(${outBack(seg(t,.1,.9)) * (1-.15*introOut)}) rotate(${(1-outBack(seg(t,.1,.9)))*-25}deg)`;
+  introTitle.style.opacity = seg(t,.6,1.2); introTitle.style.transform = `translateY(${(1-outCubic(seg(t,.6,1.3)))*60}px)`;
+  introTag.style.opacity = seg(t,1.2,1.8); introTag.style.transform = `translateY(${(1-outCubic(seg(t,1.2,1.9)))*50}px)`;
+
+  // phone in / out
+  const pin = outCubic(seg(t,3.25,4.2)), pout = inOutCubic(seg(t,22.6,23.3));
+  const pulse = t>19 && t<19.9 ? .06*(1-outElastic(seg(t,19,19.9))) : 0;
+  phone.style.opacity = t < 3.25 || t > 23.3 ? 0 : 1;
+  // camera: [inStart, inEnd, outStart, outEnd, scale, originY (px in phone), shiftDown]
+  const shots = [[4.2,7.4,7.4,7.9,1.06,700,0],[9.3,9.9,13.9,14.45,1.38,533,190],
+                 [16.85,17.3,18.05,18.45,1.45,343,160],[19.0,19.6,21.7,22.4,1.18,480,90]];
+  let zs = 1, zoy = 686, zdy = 0;
+  for (const [a,b,c,d,sc,oy,dy] of shots) if (t >= a && t < d) {
+    const p = inOutCubic(seg(t,a,b)) * (1 - inOutCubic(seg(t,c,d)));
+    zs = 1 + (sc-1)*p; zoy = oy; zdy = dy*p; }
+  phone.style.transformOrigin = `50% ${zoy}px`;
+  phone.style.transform = `translateY(${(1-pin)*1900 + pout*1900 + zdy}px) scale(${(1-pulse)*zs}) rotate(${(1-pin)*6}deg)`;
+
+  // screens: crossfade between consecutive images
+  let k = 0; for (let i=0;i<screens.length;i++) if (t >= screens[i][0]) k = i;
+  const prev = screens[Math.max(0,k-1)], cur = screens[k];
+  const flipCut = cur[1]==='04-word' || cur[1]==='05-spy';
+  const xf = k===0 || flipCut ? 1 : seg(t, cur[0], cur[0]+.3);
+  shotA.style.backgroundImage = S(prev[1]); shotB.style.backgroundImage = S(cur[1]);
+  shotB.style.opacity = xf;
+
+  // card flips: covered -> word at 10.2, word -> spy at 12.3
+  const flips = [[10.2,'03-covered','04-word'],[12.3,'04-word','05-spy']];
+  let showCard = false;
+  for (const [a, from, to] of flips) {
+    if (t >= a && t < a+.5) { showCard = true; const p = inOutCubic(seg(t,a,a+.5));
+      const deg = p*180; const front = deg < 90;
+      cardFront.style.backgroundImage = S(front ? from : to);
+      card.style.transform = `perspective(1400px) rotateY(${front ? deg : deg-180}deg) scale(${1+.06*Math.sin(p*Math.PI)})`;
+      shotA.style.backgroundImage = shotB.style.backgroundImage = S(front ? from : to); shotB.style.opacity = 1; }
+  }
+  card.style.display = hole.style.display = showCard ? 'block' : 'none'; cardBack.style.display = 'none';
+
+  // tap ripples
+  let tapShown = false;
+  for (const [a,x,y] of taps) if (t>=a && t<a+.55) { const p = seg(t,a,a+.55); tapShown = true;
+    tap.style.left = sx(x)+'px'; tap.style.top = sy(y)+'px';
+    tap.style.transform = `scale(${.4+outCubic(p)*.9})`; tap.style.opacity = 1-p; }
+  tap.style.display = tapShown ? 'block' : 'none';
+
+  // captions
+  captions.forEach((c,i) => { const el = document.getElementById('cap'+i); const o = fadeWin(t,c[0],c[1],.3);
+    el.style.opacity = o; el.style.transform = `translateY(${(1-outCubic(seg(t,c[0],c[0]+.45)))*40}px)`; });
+
+  // outro 23 – 28
+  const o = seg(t,23.1,23.5);
+  outro.style.opacity = o;
+  outLogo.style.transform = `scale(${outBack(seg(t,23.2,24.0))}) rotate(${(1-outBack(seg(t,23.2,24.0)))*20}deg)`;
+  outTitle.style.opacity = seg(t,23.6,24.1); outTitle.style.transform = `translateY(${(1-outCubic(seg(t,23.6,24.2)))*50}px)`;
+  outSub.style.opacity = seg(t,23.9,24.4);
+  [...chips.children].forEach((c,i) => { const p = outBack(seg(t,24.3+i*.18,24.8+i*.18));
+    c.style.opacity = clamp(p); c.style.transform = `scale(${.6+.4*p})`; });
+  const cp = outBack(seg(t,25.3,25.9));
+  cta.style.opacity = clamp(cp); cta.style.transform = `scale(${cp*(1+.04*Math.sin((t-25.9)*5)*(t>25.9))})`;
+}
+window.render = render;
+render(Number(new URLSearchParams(location.search).get('t') || 0));
+</script>
+</body>
+</html>

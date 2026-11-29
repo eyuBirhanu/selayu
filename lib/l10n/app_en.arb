@@ -1,0 +1,257 @@
+{
+  "@@locale": "en",
+  "appName": "Selayu",
+  "edition": "Amharic edition",
+  "aboutTitle": "About Selayu",
+  "aboutDescription": "A bilingual Amharic–English word game for 3–24 players sharing one device.",
+  "developerCredit": "Developed by",
+  "profileLinkUnavailable": "Couldn’t open the link",
+  "appVersion": "Version {version}",
+  "@appVersion": {"placeholders": {"version": {"type": "String"}}},
+  "loadingApp": "Loading Selayu",
+  "guideWelcome": "Find the imposters",
+  "guideWelcomeBody": "Gather 3–24 players around one phone. Everyone except the imposters sees the same secret word. The imposters have to bluff.",
+  "guideVote": "Give clues, then vote",
+  "guideVoteBody": "Each player gives a clue without saying the word. Pick one suspect per imposter. The group wins if it finds them all.",
+  "skipGuide": "Skip",
+  "guideBack": "Previous step",
+  "guideProgress": "Step {step} of {total}",
+  "@guideProgress": {
+    "placeholders": {
+      "step": {"type": "int"},
+      "total": {"type": "int"}
+    }
+  },
+  "nextGuideStep": "Next",
+  "finishGuide": "Set up a game",
+  "rules": "How to play",
+  "posterTitle": "Who’s\nthe spy?",
+  "posterCopy": "Some players know the word. Others have to bluff.\nListen to the clues and find out who.",
+  "ruleSetup": "Gather your players",
+  "ruleSetupBody": "Choose the number of players and spies. At least two players get the secret word. Add names if you like and choose your word packs.",
+  "ruleCards": "Look at your card",
+  "ruleCardsBody": "Pick your own card from the table in any order. Tap its cover in private, then return to the table. Viewed cards are sealed. Start the clues when everyone is ready.",
+  "ruleClues": "Give a clue",
+  "ruleCluesBody": "Take turns giving a clue without saying the word. Whoever draws a spy card listens and tries to blend in.",
+  "ruleVote": "Choose your suspects",
+  "ruleVoteBody": "Vote by a show of hands. Pick one suspect for each spy. Break ties with another vote. The group scores if it identifies every spy.",
+  "gotIt": "Got it",
+  "allTopics": "All categories",
+  "listSeparator": ", ",
+  "setup": "Game setup",
+  "groupSizeQuestion": "How many are playing?",
+  "playerRange": "{min}–{max} players",
+  "@playerRange": {
+    "placeholders": {
+      "min": {
+        "type": "int"
+      },
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "removePlayer": "Remove one player",
+  "chooseSize": "Choose group size",
+  "addPlayer": "Add player",
+  "playerNames": "Player names",
+  "optionalNames": "Add names if you like",
+  "wordPacks": "Word packs",
+  "choosePacks": "Choose packs",
+  "packSummary": "{count, plural, =1{1 category} other{{count} categories}} · {words} words",
+  "@packSummary": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "startGame": "Start game",
+  "namesHelp": "Enter names in seating order. Leave a field blank to use its player number.",
+  "saveNames": "Save names",
+  "playerNumber": "Player {number}",
+  "@playerNumber": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "choosePacksHelp": "Choose a single pack or mix a few favorites.",
+  "savePacks": "Use selection · {words} words",
+  "@savePacks": {
+    "placeholders": {
+      "words": {
+        "type": "int"
+      }
+    }
+  },
+  "close": "Close",
+  "exitTitle": "End this round?",
+  "exitHelp": "Returning to setup will end the current round.",
+  "keepPlaying": "Keep playing",
+  "exitRound": "End round",
+  "dealTitle": "Player cards",
+  "clueTitle": "Clue round",
+  "voteTitle": "Group vote",
+  "resultTitle": "Round result",
+  "backToSetup": "Back to setup",
+  "spyCard": "{count, plural, =1{You’re the spy!} other{You’re one of the spies!}}",
+  "spyHelp": "Listen to the others, guess the word, and give a clue of your own.",
+  "wordHelp": "This is your secret word. Remember it for the clue round.",
+  "handoffHelp": "Keep the screen to yourself. Your secret is under the cover.",
+  "hideCard": "Tap to cover",
+  "showCard": "Tap to uncover",
+  "seatingHelp": "Count around the group from 1 in seating order before you begin.",
+  "clueProgress": "Clue {number} / {total}",
+  "@clueProgress": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "speakerHelp": "Your turn. Give one clue without saying the secret word.",
+  "nextSpeaker": "Next speaker",
+  "goVote": "Go to voting",
+  "pickSuspect": "Who do you suspect?",
+  "voteHelp": "Vote by a show of hands, then select the player with the most votes. If there’s a tie, vote again among the tied players.",
+  "showResult": "Reveal result",
+  "groupWon": "{count, plural, =1{You found the spy!} other{You found all the spies!}}",
+  "spyWon": "{count, plural, =1{The spy wins!} other{The spies win!}}",
+  "resultBody": "The spy was {player}.\nThe secret word was «{word}».",
+  "@resultBody": {
+    "placeholders": {
+      "player": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "scoreAfter": "Score after round {number}",
+  "@scoreAfter": {
+    "placeholders": {
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "groupScore": "Group · {wins}",
+  "@groupScore": {
+    "placeholders": {
+      "wins": {
+        "type": "int"
+      }
+    }
+  },
+  "spyScore": "Spy · {wins}",
+  "@spyScore": {
+    "placeholders": {
+      "wins": {
+        "type": "int"
+      }
+    }
+  },
+  "playAgain": "Play another round",
+  "packFood": "Food",
+  "packPlaces": "Places",
+  "packObjects": "Objects",
+  "packAnimals": "Animals",
+  "packNature": "Nature",
+  "packJobs": "Jobs",
+  "packPlay": "Sports & games",
+  "packTransport": "Transport",
+  "packCulture": "Ethiopian culture",
+  "changeLanguage": "Switch to Amharic",
+  "spyCountLabel": "Number of spies",
+  "spyCountHelp": "At least two players get the word.",
+  "fewerSpies": "Remove one spy",
+  "moreSpies": "Add one spy",
+  "chooseCard": "Choose your card",
+  "allCardsViewed": "Everyone is ready",
+  "readyForClues": "Put the phone where the group can see it and start the clue round.",
+  "passBackHelp": "Remember your card, then return to the table before passing the phone.",
+  "chooseCardHelp": "Anyone can go next. Tap your name or number and take the phone.",
+  "viewedProgress": "{seen} / {total} cards viewed",
+  "@viewedProgress": {
+    "placeholders": {
+      "seen": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "sealedCard": "Viewed · sealed",
+  "privateCard": "Private card",
+  "backToCards": "Back to cards",
+  "startClues": "Start clue round",
+  "@spyCard": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "multiVoteHelp": "Choose the {count} players with the most votes. If players tie for the last spot, vote again among them.",
+  "@multiVoteHelp": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "selectionProgress": "{selected} / {count} suspects selected",
+  "@selectionProgress": {
+    "placeholders": {
+      "selected": {
+        "type": "int"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@groupWon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "@spyWon": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "multiResultBody": "The spies were {players}.\nThe secret word was «{word}».",
+  "@multiResultBody": {
+    "placeholders": {
+      "players": {
+        "type": "String"
+      },
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "spiesScore": "Spies · {wins}",
+  "@spiesScore": {
+    "placeholders": {
+      "wins": {
+        "type": "int"
+      }
+    }
+  }
+}
