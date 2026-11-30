@@ -340,6 +340,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get packCulture => 'Ethiopian culture';
 
   @override
+  String get packBible => 'Bible';
+
+  @override
   String get changeLanguage => 'Switch to Amharic';
 
   @override

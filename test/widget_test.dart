@@ -171,11 +171,12 @@ void main() {
       await tester.tap(find.byTooltip('ተጫዋች ቀንስ'));
       await tester.pumpAndSettle();
       await press('ምድብ ምረጥ');
-      await press('ምግብ');
-      await press('ምርጫዬን አስቀምጥ · 16 ቃላት');
+      final pack = catchSpy ? WordPack.bible : WordPack.food;
+      await press(pack.label);
+      await press('ምርጫዬን አስቀምጥ · ${pack.words.length} ቃላት');
       await press('ጨዋታውን ጀምር');
       final words = find.byWidgetPredicate(
-        (widget) => widget is Text && WordPack.food.words.contains(widget.data),
+        (widget) => widget is Text && pack.words.contains(widget.data),
       );
       const spyLabel = 'ሰላዩ እርስዎ ነዎት!';
       final secrets = <String>[];
@@ -299,16 +300,16 @@ void main() {
     await press('Save names');
     await press('Choose packs');
     await press('Animals');
-    await press('Nature');
-    await press('Use selection · 32 words');
-    expect(find.text('2 categories · 32 words'), findsOneWidget);
+    await press('Bible');
+    await press('Use selection · 90 words');
+    expect(find.text('2 categories · 90 words'), findsOneWidget);
 
     // Rotating the shared device must preserve the configured group.
     tester.view.physicalSize = const Size(1000, 780);
     await tester.pumpAndSettle();
-    expect(find.text('2 categories · 32 words'), findsOneWidget);
+    expect(find.text('2 categories · 90 words'), findsOneWidget);
     await press('Start game');
-    final amharic = [...WordPack.animals.words, ...WordPack.nature.words];
+    final amharic = [...WordPack.animals.words, ...WordPack.bible.words];
     final words = {for (final w in amharic) englishWords[w]!};
     final revealedWord = find.byWidgetPredicate(
       (w) => w is Text && words.contains(w.data),

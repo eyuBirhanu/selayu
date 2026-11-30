@@ -16,6 +16,7 @@ const _packIcons = {
   WordPack.play: Icons.sports_soccer_outlined,
   WordPack.transport: Icons.directions_bus_outlined,
   WordPack.culture: Icons.music_note_outlined,
+  WordPack.bible: Icons.menu_book_outlined,
 };
 
 int _wordCount(Set<WordPack> packs) =>

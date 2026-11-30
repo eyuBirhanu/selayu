@@ -626,6 +626,12 @@ abstract class AppLocalizations {
   /// **'Ethiopian culture'**
   String get packCulture;
 
+  /// No description provided for @packBible.
+  ///
+  /// In en, this message translates to:
+  /// **'Bible'**
+  String get packBible;
+
   /// No description provided for @changeLanguage.
   ///
   /// In en, this message translates to:

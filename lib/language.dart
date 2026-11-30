@@ -19,6 +19,7 @@ extension PackLabel on WordPack {
     WordPack.play => context.l10n.packPlay,
     WordPack.transport => context.l10n.packTransport,
     WordPack.culture => context.l10n.packCulture,
+    WordPack.bible => context.l10n.packBible,
   };
 }
 

@@ -328,6 +328,9 @@ class AppLocalizationsAm extends AppLocalizations {
   String get packCulture => 'የኢትዮጵያ ባህል';
 
   @override
+  String get packBible => 'መጽሐፍ ቅዱስ';
+
+  @override
   String get changeLanguage => 'ወደ እንግሊዝኛ ቀይር';
 
   @override

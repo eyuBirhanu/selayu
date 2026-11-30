@@ -9,12 +9,12 @@ A spy party game in Amharic for 3–24 friends sharing one phone. Everyone gets 
   <img src="docs/screenshots/04-Revealed-Word.png" width="22%">
 </p>
 
-- 144 words in 9 categories, each in Amharic and English
+- 404 words in 10 categories, including 50 Bible words, each in Amharic and English
 - Works offline. No ads, accounts, or data collection
 
 ## Download
 
-Get the APK from [Releases](../../releases/latest). Most phones need `Selayu-1.1.0-arm64.apk`.
+Get the APK from [Releases](../../releases/latest). Most phones need `Selayu-1.2.0-arm64.apk`.
 
 ## Why
 

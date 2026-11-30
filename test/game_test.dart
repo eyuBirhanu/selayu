@@ -72,7 +72,11 @@ void main() {
   );
 
   test('every word has a unique English translation', () {
+    expect(WordPack.topics, hasLength(10));
+    expect(WordPack.bible.words, hasLength(50));
     final all = WordPack.topics.expand((p) => p.words).toList();
+    expect(all, hasLength(404));
+    expect(all.toSet(), hasLength(all.length));
     expect(all.where((w) => !englishWords.containsKey(w)), isEmpty);
     expect(englishWords.length, all.length);
     expect(englishWords.values.toSet(), hasLength(all.length));
