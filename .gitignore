@@ -57,3 +57,7 @@ app.*.map.json
 /promo/*.mp4
 /promo/preview-*.png
 /promo/audio/music.mp3
+
+# Play Store build output
+/store/*.aab
+/store/raw/

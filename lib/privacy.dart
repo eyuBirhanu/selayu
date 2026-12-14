@@ -5,9 +5,12 @@ const _channel = MethodChannel('selayu/privacy');
 
 /// Blocks screenshots and the recent-apps preview while secrets are on screen.
 /// Only Android release builds apply it, so debug builds can still be
-/// screen-recorded for demos.
+/// screen-recorded for demos. Build with --dart-define=STORE_SCREENSHOTS=true
+/// to capture store screenshots from a signed release build.
+const _storeScreenshots = bool.fromEnvironment('STORE_SCREENSHOTS');
+
 Future<void> setSecureScreen(bool secure) async {
-  if (!kReleaseMode) return;
+  if (!kReleaseMode || _storeScreenshots) return;
   if (kIsWeb || defaultTargetPlatform != TargetPlatform.android) return;
   try {
     await _channel.invokeMethod<void>('setSecure', secure);
