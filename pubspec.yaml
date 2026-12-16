@@ -1,7 +1,7 @@
 name: selayu
 description: An Amharic pass-and-play hidden-word party game.
 publish_to: none
-version: 1.2.1+13
+version: 1.2.1+14
 
 environment:
   sdk: ^3.12.0

@@ -411,4 +411,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String spiesScore(int wins) {
     return 'Spies · $wins';
   }
+
+  @override
+  String get privacyPolicy => 'Privacy policy';
 }

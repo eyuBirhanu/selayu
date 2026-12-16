@@ -54,6 +54,10 @@ void main() {
     );
     expect(
       find.descendant(of: about, matching: find.byType(TextButton)),
+      findsNWidgets(2),
+    );
+    expect(
+      find.descendant(of: about, matching: find.text('Privacy policy')),
       findsOneWidget,
     );
     expect(

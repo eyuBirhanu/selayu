@@ -6,6 +6,10 @@ import 'language.dart';
 import 'table_style.dart';
 
 final _github = Uri.https('github.com', '/eyuBirhanu');
+final _privacy = Uri.https(
+  'eyubirhanu.github.io',
+  '/selayu/privacy-policy.html',
+);
 final _linkedin = Uri.https('www.linkedin.com', '/in/eyu-birhanu/');
 
 Future<void> _openProfile(BuildContext context, Uri uri) async {
@@ -86,6 +90,10 @@ Future<void> showSelayuAbout(BuildContext context) {
             ],
           ),
           actions: [
+            TextButton(
+              onPressed: () => _openProfile(context, _privacy),
+              child: Text(l10n.privacyPolicy),
+            ),
             TextButton(
               onPressed: () => Navigator.pop(context),
               child: Text(l10n.close),

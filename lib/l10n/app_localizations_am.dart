@@ -396,4 +396,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String spiesScore(int wins) {
     return 'ሰላዮች · $wins';
   }
+
+  @override
+  String get privacyPolicy => 'የግላዊነት ፖሊሲ';
 }

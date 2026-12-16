@@ -107,5 +107,6 @@
   "multiVoteHelp": "ብዙ ድምፅ ያገኙትን {count} ተጫዋቾች ምረጡ። የመጨረሻው ቦታ ላይ ድምፁ እኩል ከሆነ በእኩል ድምፅ ባገኙት ላይ ደግማችሁ ምረጡ።",
   "selectionProgress": "ከ{count} ተጠርጣሪዎች {selected} ተመርጠዋል",
   "multiResultBody": "ሰላዮቹ «{players}» ነበሩ።\nየሚስጥር ቃሉ «{word}» ነበር።",
-  "spiesScore": "ሰላዮች · {wins}"
+  "spiesScore": "ሰላዮች · {wins}",
+  "privacyPolicy": "የግላዊነት ፖሊሲ"
 }
