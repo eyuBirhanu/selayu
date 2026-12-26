@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'lobby.dart';
@@ -99,6 +100,10 @@ class _SelayuAppState extends State<SelayuApp> {
     child: MaterialApp(
       onGenerateTitle: (context) => context.l10n.appName,
       debugShowCheckedModeBanner: false,
+      builder: (context, child) => AnnotatedRegion<SystemUiOverlayStyle>(
+        value: darkStatusBar,
+        child: child!,
+      ),
       locale: _locale,
       supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: AppLocalizations.localizationsDelegates,

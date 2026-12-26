@@ -193,7 +193,7 @@ class _RoundTableState extends State<RoundTable> with WidgetsBindingObserver {
         if (!didPop) _leave();
       },
       child: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: secret ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark,
+        value: secret ? lightStatusBar : darkStatusBar,
         child: Scaffold(
           body: AnimatedContainer(
             duration: const Duration(milliseconds: 260),
@@ -393,6 +393,7 @@ class _RoundTableState extends State<RoundTable> with WidgetsBindingObserver {
             _note(l10n.handoffHelp),
           ],
         ),
+        spy: spy,
         title: spy ? l10n.spyCard(_round.spies.length) : _word,
         category: widget.showCategory
             ? l10n.categoryIs(_round.category.displayName(context))

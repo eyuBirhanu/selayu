@@ -84,6 +84,7 @@ class SpoilerCard extends StatelessWidget {
     required this.cover,
     required this.title,
     required this.caption,
+    required this.spy,
     this.category,
     this.animate = true,
   });
@@ -96,6 +97,7 @@ class SpoilerCard extends StatelessWidget {
   final String title;
   final String caption;
   final String? category;
+  final bool spy;
   final VoidCallback onTap;
 
   @override
@@ -136,7 +138,13 @@ class SpoilerCard extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text(title, textAlign: TextAlign.center, style: heading(36)),
+          RolePot(spy: spy),
+          const SizedBox(height: 10),
+          Text(
+            title,
+            textAlign: TextAlign.center,
+            style: heading(36, color: spy ? JebenaIcon.clay : ink),
+          ),
           if (category != null) ...[
             const SizedBox(height: 12),
             DecoratedBox(

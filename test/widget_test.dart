@@ -386,7 +386,7 @@ void main() {
   });
 
   for (final show in [true, false]) {
-    testWidgets('category hint and identical secret screens (on = $show)', (
+    testWidgets('category hint and matching secret screens (on = $show)', (
       tester,
     ) async {
       tester.view.devicePixelRatio = 1;
@@ -417,6 +417,8 @@ void main() {
           find.textContaining('Category: '),
           show ? findsOneWidget : findsNothing,
         );
+        // Only the picture and the title color tell the spy apart.
+        expect(tester.widget<RolePot>(find.byType(RolePot)).spy, spy);
         final screen = tester.widget<AnimatedContainer>(
           find
               .descendant(
@@ -436,7 +438,7 @@ void main() {
         looks[spy]!.add((
           screen.decoration,
           card.decoration,
-          find.byType(Mascot).evaluate().length,
+          tester.getSize(find.byType(RolePot)),
         ));
         await tap(find.text('Back to cards'));
       }

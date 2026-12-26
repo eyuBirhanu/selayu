@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 const ink = Color(0xFF30253E);
 const forest = Color(0xFF1F7A57);
@@ -17,6 +18,18 @@ const rule = Color(0xFFE6E0D4);
 
 /// Seat colors. Each player keeps the same one for the whole round.
 const seatColors = [gold, Color(0xFF7CC6A6), coral, Color(0xFFB9A5DB)];
+
+/// Android 14 and older tint the status bar grey unless it is transparent.
+const darkStatusBar = SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  statusBarIconBrightness: Brightness.dark,
+  statusBarBrightness: Brightness.light,
+);
+const lightStatusBar = SystemUiOverlayStyle(
+  statusBarColor: Colors.transparent,
+  statusBarIconBrightness: Brightness.light,
+  statusBarBrightness: Brightness.dark,
+);
 
 TextStyle heading(double size, {Color color = ink}) => TextStyle(
   fontSize: size,
@@ -54,7 +67,13 @@ class JebenaIcon extends CustomPainter {
   }
 
   /// [blink] closes the eyes and [lift] raises the lid, both from 0 to 1.
-  static void drawPot(Canvas c, {double blink = 0, double lift = 0}) {
+  /// Only the spy wears the mask.
+  static void drawPot(
+    Canvas c, {
+    double blink = 0,
+    double lift = 0,
+    bool masked = true,
+  }) {
     final body = Paint()..color = plum;
     final handle = Path()
       ..moveTo(58, 45)
@@ -104,39 +123,46 @@ class JebenaIcon extends CustomPainter {
         ..color = gold,
     );
     c.restore();
-    final mask = Path()
-      ..moveTo(27, 60)
-      ..cubicTo(39, 59, 57, 55, 72, 54)
-      ..lineTo(71, 62)
-      ..quadraticBezierTo(64, 72, 52, 64)
-      ..quadraticBezierTo(46, 74, 35, 69)
-      ..close();
-    c.drawPath(mask, Paint()..color = ivory);
-    void eye(Offset center, Path shape) {
-      c.save();
-      c.translate(center.dx, center.dy);
-      c.scale(1, 1 - blink * .85);
-      c.translate(-center.dx, -center.dy);
-      c.drawPath(shape, body);
-      c.restore();
-    }
+    if (masked) {
+      final mask = Path()
+        ..moveTo(27, 60)
+        ..cubicTo(39, 59, 57, 55, 72, 54)
+        ..lineTo(71, 62)
+        ..quadraticBezierTo(64, 72, 52, 64)
+        ..quadraticBezierTo(46, 74, 35, 69)
+        ..close();
+      c.drawPath(mask, Paint()..color = ivory);
+      void eye(Offset center, Path shape) {
+        c.save();
+        c.translate(center.dx, center.dy);
+        c.scale(1, 1 - blink * .85);
+        c.translate(-center.dx, -center.dy);
+        c.drawPath(shape, body);
+        c.restore();
+      }
 
-    eye(
-      const Offset(39, 63),
-      Path()
-        ..moveTo(33, 62)
-        ..lineTo(45, 61)
-        ..quadraticBezierTo(41, 68, 33, 62)
-        ..close(),
-    );
-    eye(
-      const Offset(61, 60),
-      Path()
-        ..moveTo(56, 60)
-        ..lineTo(67, 56.8)
-        ..quadraticBezierTo(65, 64, 56, 60)
-        ..close(),
-    );
+      eye(
+        const Offset(39, 63),
+        Path()
+          ..moveTo(33, 62)
+          ..lineTo(45, 61)
+          ..quadraticBezierTo(41, 68, 33, 62)
+          ..close(),
+      );
+      eye(
+        const Offset(61, 60),
+        Path()
+          ..moveTo(56, 60)
+          ..lineTo(67, 56.8)
+          ..quadraticBezierTo(65, 64, 56, 60)
+          ..close(),
+      );
+    } else {
+      for (final eye in const [Offset(41, 63), Offset(60, 61)]) {
+        c.drawCircle(eye, 5, Paint()..color = ivory);
+        c.drawCircle(eye + const Offset(.6, .4), 2.4, body);
+      }
+    }
     c.drawPath(
       Path()
         ..moveTo(38, 78)
@@ -154,6 +180,35 @@ class JebenaIcon extends CustomPainter {
 }
 
 /// The jebena spy. It blinks and hops now and then, and when tapped.
+/// The picture on a secret card: masked for the spy, plain for everyone else.
+/// Both have the same size and outline, so the others can't tell from afar.
+class RolePot extends StatelessWidget {
+  const RolePot({super.key, required this.spy});
+  final bool spy;
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: CustomPaint(
+      size: const Size.square(120),
+      painter: _RolePotPainter(spy),
+    ),
+  );
+}
+
+class _RolePotPainter extends CustomPainter {
+  const _RolePotPainter(this.spy);
+  final bool spy;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 100, size.height / 100);
+    JebenaIcon.drawPot(canvas, masked: spy);
+  }
+
+  @override
+  bool shouldRepaint(_RolePotPainter oldDelegate) => oldDelegate.spy != spy;
+}
+
 class Mascot extends StatefulWidget {
   const Mascot({
     super.key,
