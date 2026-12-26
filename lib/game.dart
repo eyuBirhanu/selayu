@@ -457,6 +457,10 @@ class GameRound {
   final String word;
   final int firstSpeaker;
 
+  /// Every word belongs to exactly one topic.
+  WordPack get category =>
+      WordPack.topics.firstWhere((pack) => pack.words.contains(word));
+
   bool caughtAll(Set<int> suspects) =>
       suspects.length == spies.length && spies.containsAll(suspects);
 }

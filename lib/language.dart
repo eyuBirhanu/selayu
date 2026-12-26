@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import 'game.dart';
 import 'l10n/app_localizations.dart';
+import 'table_style.dart';
 
 extension LocalizedContext on BuildContext {
   AppLocalizations get l10n => AppLocalizations.of(this);
@@ -33,25 +34,53 @@ class LanguageScope extends InheritedWidget {
 }
 
 class LanguageSwitch extends StatelessWidget {
-  const LanguageSwitch({super.key, this.compact = false});
-  final bool compact;
+  const LanguageSwitch({super.key});
 
   @override
   Widget build(BuildContext context) {
     final english = Localizations.localeOf(context).languageCode == 'en';
     final scope = context.dependOnInheritedWidgetOfExactType<LanguageScope>()!;
-    void toggle() => scope.change(Locale(english ? 'am' : 'en'));
-    const icon = Icon(Icons.translate_rounded, size: 19);
-    return compact
-        ? IconButton(
-            tooltip: context.l10n.changeLanguage,
-            icon: icon,
-            onPressed: toggle,
-          )
-        : TextButton.icon(
-            onPressed: toggle,
-            icon: icon,
-            label: Text(english ? 'አማርኛ' : 'English'),
-          );
+    Widget option(String label, bool selected) => AnimatedContainer(
+      duration: const Duration(milliseconds: 180),
+      height: 36,
+      constraints: const BoxConstraints(minWidth: 42),
+      alignment: Alignment.center,
+      padding: const EdgeInsets.symmetric(horizontal: 9),
+      decoration: BoxDecoration(
+        color: selected ? gold : gold.withValues(alpha: 0),
+        borderRadius: BorderRadius.circular(11),
+      ),
+      child: Text(
+        label,
+        textScaler: TextScaler.noScaling,
+        style: heading(14, color: selected ? ink : muted),
+      ),
+    );
+    return Tooltip(
+      message: context.l10n.changeLanguage,
+      child: Semantics(
+        button: true,
+        child: Material(
+          color: paper,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(16),
+            side: const BorderSide(color: rule, width: 2),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: InkWell(
+            onTap: () => scope.change(Locale(english ? 'am' : 'en')),
+            child: Padding(
+              padding: const EdgeInsets.all(6),
+              child: ExcludeSemantics(
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [option('አማ', !english), option('EN', english)],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 }

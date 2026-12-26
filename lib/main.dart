@@ -111,6 +111,32 @@ class _SelayuAppState extends State<SelayuApp> {
           onPrimary: Colors.white,
           surface: paper,
           onSurface: ink,
+          surfaceTint: Colors.transparent,
+        ),
+        dialogTheme: DialogThemeData(
+          backgroundColor: paper,
+          titleTextStyle: heading(
+            22,
+          ).copyWith(fontFamily: 'Noto Sans Ethiopic'),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(26),
+          ),
+        ),
+        bottomSheetTheme: const BottomSheetThemeData(
+          backgroundColor: paper,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+          ),
+        ),
+        textButtonTheme: TextButtonThemeData(
+          style: TextButton.styleFrom(
+            minimumSize: const Size(48, 48),
+            textStyle: const TextStyle(
+              fontFamily: 'Noto Sans Ethiopic',
+              fontSize: 16,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
         ),
         dividerColor: rule,
         pageTransitionsTheme: const PageTransitionsTheme(

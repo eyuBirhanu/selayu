@@ -12,9 +12,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Selayu';
 
   @override
-  String get edition => 'Amharic edition';
-
-  @override
   String get aboutTitle => 'About Selayu';
 
   @override
@@ -70,11 +67,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rules => 'How to play';
 
   @override
-  String get posterTitle => 'Who’s\nthe spy?';
-
-  @override
-  String get posterCopy =>
-      'Some players know the word. Others have to bluff.\nListen to the clues and find out who.';
+  String get posterTitle => 'Who’s the spy?';
 
   @override
   String get ruleSetup => 'Gather your players';
@@ -114,17 +107,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get listSeparator => ', ';
 
   @override
-  String get setup => 'Game setup';
-
-  @override
-  String get groupSizeQuestion => 'How many are playing?';
-
-  @override
-  String playerRange(int min, int max) {
-    return '$min–$max players';
-  }
-
-  @override
   String get removePlayer => 'Remove one player';
 
   @override
@@ -141,9 +123,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get wordPacks => 'Word packs';
-
-  @override
-  String get choosePacks => 'Choose packs';
 
   @override
   String packSummary(int count, int words) {
@@ -229,18 +208,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'This is your secret word. Remember it for the clue round.';
 
   @override
-  String get handoffHelp =>
-      'Keep the screen to yourself. Your secret is under the cover.';
+  String get handoffHelp => 'Make sure nobody else can see the screen.';
 
   @override
   String get hideCard => 'Tap to cover';
 
   @override
   String get showCard => 'Tap to uncover';
-
-  @override
-  String get seatingHelp =>
-      'Count around the group from 1 in seating order before you begin.';
 
   @override
   String clueProgress(int number, int total) {
@@ -290,8 +264,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String resultBody(String player, String word) {
-    return 'The spy was $player.\nThe secret word was «$word».';
+  String resultBody(String player) {
+    return 'The spy was $player.';
   }
 
   @override
@@ -346,12 +320,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get changeLanguage => 'Switch to Amharic';
 
   @override
-  String get spyCountLabel => 'Number of spies';
-
-  @override
-  String get spyCountHelp => 'At least two players get the word.';
-
-  @override
   String get fewerSpies => 'Remove one spy';
 
   @override
@@ -366,14 +334,6 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get readyForClues =>
       'Put the phone where the group can see it and start the clue round.';
-
-  @override
-  String get passBackHelp =>
-      'Remember your card, then return to the table before passing the phone.';
-
-  @override
-  String get chooseCardHelp =>
-      'Anyone can go next. Tap your name or number and take the phone.';
 
   @override
   String viewedProgress(int seen, int total) {
@@ -403,8 +363,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String multiResultBody(String players, String word) {
-    return 'The spies were $players.\nThe secret word was «$word».';
+  String multiResultBody(String players) {
+    return 'The spies were $players.';
   }
 
   @override
@@ -414,4 +374,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'Privacy policy';
+
+  @override
+  String get players => 'Players';
+
+  @override
+  String get spies => 'Spies';
+
+  @override
+  String get secretWord => 'The secret word';
+
+  @override
+  String get categoryHint => 'Show the spy the category';
+
+  @override
+  String get categoryHintHelp => 'Makes bluffing easier.';
+
+  @override
+  String categoryIs(String name) {
+    return 'Category: $name';
+  }
 }

@@ -4,12 +4,14 @@ Files in this folder:
 
 | File | Where it goes in Play Console |
 |---|---|
-| `Selayu-1.2.1.aab` | Testing / Production → Create release → App bundles |
+| `Selayu-1.3.0.aab` | Testing / Production → Create release → App bundles |
 | `icon-512.png` | Store listing → App icon (512×512) |
 | `listing/feature-graphic.png` | Store listing → Feature graphic (1024×500) |
-| `listing/screenshot-1.png` … `-8.png` | Store listing → Phone screenshots (upload in order) |
+| `listing/en/phone-1.png` … `-8.png` | English listing → Phone screenshots (upload in order) |
+| `listing/en/tablet-1.png` … `-4.png` | English listing → 7-inch and 10-inch tablet screenshots |
+| `listing/am/…` | The same images for the Amharic listing |
 
-Package name: `com.eyubirhanu.selayu` (permanent). Version 1.2.1 (code 13). Target SDK 36, min SDK 24 (Android 7.0+).
+Package name: `com.eyubirhanu.selayu` (permanent). Version 1.3.0 (code 15). Target SDK 36, min SDK 24 (Android 7.0+).
 Signed with your upload key. Keep Play App Signing **on** (the default).
 
 ---
@@ -50,6 +52,7 @@ FEATURES
 • Play in Amharic or English
 • 3 to 24 players, with one or more spies
 • Choose one category or mix several
+• New to the game? Let the spy see the category
 • Screenshots are blocked while cards are on screen, so no one can peek
 • Works fully offline
 • No ads, no accounts, no data collection
@@ -89,7 +92,7 @@ Free and open source: github.com/eyuBirhanu/selayu
 • ያለ ኢንተርኔት ይሰራል
 • ማስታወቂያ የለውም፣ መለያ አያስፈልግም፣ መረጃ አይሰበስብም
 ```
-Use the same graphics, or upload the same screenshots again.
+Same icon and feature graphic. Upload the screenshots from `listing/am`.
 
 ## 4. App content (Policy → App content)
 
@@ -124,19 +127,27 @@ First Play Store release. 404 words in 10 categories, including 50 Bible words. 
 
 ## 7. Closed test (12 testers, 14 days)
 
-1. Testing → Closed testing → Create track → upload `Selayu-1.2.1.aab`.
-2. Testers: create a Google Group (e.g. `selayu-testers@googlegroups.com`) and add it, so people can join themselves. Aim for 20 people, since some drop out.
-3. Each tester must open the opt-in link, accept, **install from Play**, and keep it installed for 14 days.
-4. Message to send your community (Telegram / X):
+1. Testing → Closed testing → Create track → upload `Selayu-1.3.0.aab`.
+2. Testers sign up at https://eyubirhanu.github.io/selayu/ and land in the private "Selayu tester sign-ups" sheet. Add each Gmail to the "Selayu Testers" email list, mark "Added to Play" in the sheet, then email them. Play doesn't tell them itself. Aim for 20 people, since some drop out.
+3. Each tester must open the opt-in link, accept, **install from Play**, and stay in the test for 14 days in a row. A copy from GitHub or Telegram must be uninstalled first.
+4. Message to share (Telegram / X):
 
 ```
-I'm putting Selayu on the Play Store and need 20 testers for 14 days.
+I'm putting Selayu on the Play Store and need testers for 14 days.
 
-1. Join this group with your Gmail: <Google Group link>
-2. Open this link and tap "Become a tester": <opt-in link>
-3. Install Selayu from the Play Store and keep it for 14 days
+Sign up here: https://eyubirhanu.github.io/selayu/
 
 Play a round or two with friends and tell me what you think. Thank you!
+```
+
+Email after adding someone:
+
+```
+You're now a Selayu tester. Thank you!
+
+1. Open this link with the same Gmail and tap "Become a tester": https://play.google.com/apps/testing/com.eyubirhanu.selayu
+2. If you have an older copy of Selayu, uninstall it first.
+3. Install Selayu from the Play Store and keep it for 14 days.
 ```
 
 5. Write down feedback and anything you change. You'll need it for the production application.
@@ -145,11 +156,11 @@ Play a round or two with friends and tell me what you think. Thank you!
 
 Draft answers (edit with what really happened):
 
-- **How did you recruit testers?** Students from my campus and members of my Telegram/X community who already played the GitHub version.
-- **How did testers engage?** They played real group rounds at gatherings, tried both languages and the different categories, and sent feedback on Telegram.
+- **How did you recruit testers?** (Fill in: e.g. the website sign-up, shared on Telegram and X.)
+- **How did testers engage?** (Fill in what they really did.)
 - **What feedback did you get and what did you change?** (Fill in: e.g. word corrections, translations, layout on small phones.)
 - **Who is the app for?** Amharic speakers in Ethiopia and the diaspora who want a party game in their own language.
-- **Is it ready?** Yes. It is stable, offline, has been tested on several devices, and is already used through GitHub releases.
+- **Is it ready?** (Fill in: the devices it was tested on and any crashes fixed.)
 
 ## 9. After launch
 

@@ -16,6 +16,8 @@ void main() {
       for (var i = 0; i < words.length; i++) {
         last = dealer.deal(maxPlayers, category);
         expect(drawn.add(last.word), isTrue);
+        expect(last.category.words, contains(last.word));
+        if (category != WordPack.mixed) expect(last.category, category);
         expect(last.spies.single, inInclusiveRange(0, maxPlayers - 1));
         expect(last.firstSpeaker, inInclusiveRange(0, maxPlayers - 1));
       }

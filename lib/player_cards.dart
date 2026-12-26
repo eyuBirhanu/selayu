@@ -20,119 +20,71 @@ class PlayerCards extends StatelessWidget {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, bounds) {
       final columns =
-          bounds.maxWidth < 280 ||
+          bounds.maxWidth < 260 ||
               MediaQuery.textScalerOf(context).scale(16) > 24
           ? 1
           : 2;
       return Wrap(
-        spacing: 10,
-        runSpacing: 10,
+        spacing: 12,
+        runSpacing: 12,
         children: [
           for (final (seat, label) in labels.indexed)
-            _Entrance(
+            Entrance(
               delay: Duration(milliseconds: 35 * math.min(seat, 12)),
               child: SizedBox(
-                width: (bounds.maxWidth - 10 * (columns - 1)) / columns,
-                child: OutlinedButton(
-                  key: ValueKey('seat-$seat'),
-                  onPressed: viewed.contains(seat) ? null : () => onPick(seat),
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 88),
-                    padding: const EdgeInsets.all(12),
-                    backgroundColor: const Color(0xFFFFFAEC),
-                    disabledBackgroundColor: const Color(0xFFE6E9DF),
-                    foregroundColor: ink,
-                    disabledForegroundColor: muted,
-                    side: BorderSide(
-                      color: viewed.contains(seat)
-                          ? rule
-                          : const Color(0xFFC7B990),
-                    ),
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(14),
-                    ),
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        children: [
-                          Icon(
-                            viewed.contains(seat)
-                                ? Icons.task_alt_rounded
-                                : Icons.style_outlined,
-                            size: 18,
-                          ),
-                          if (viewed.contains(seat)) ...[
-                            const SizedBox(width: 6),
-                            Expanded(
-                              child: Text(
-                                context.l10n.sealedCard,
-                                style: const TextStyle(fontSize: 12),
-                              ),
-                            ),
-                          ] else ...[
-                            const Spacer(),
-                            const Icon(Icons.chevron_right_rounded, size: 18),
-                          ],
-                        ],
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        label,
-                        style: heading(
-                          16,
-                          color: viewed.contains(seat) ? muted : ink,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
+                width: (bounds.maxWidth - 12 * (columns - 1)) / columns,
+                child: _seat(context, seat, label),
               ),
             ),
         ],
       );
     },
   );
-}
 
-/// Fades and lifts a child into place once, shortly after it first appears.
-class _Entrance extends StatelessWidget {
-  const _Entrance({required this.delay, required this.child});
-  final Duration delay;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    const travel = Duration(milliseconds: 320);
-    final total = travel + delay;
-    final start = delay.inMicroseconds / total.inMicroseconds;
-    return TweenAnimationBuilder<double>(
-      tween: Tween(begin: 0, end: 1),
-      duration: total,
-      curve: Interval(start, 1, curve: Curves.easeOutCubic),
-      builder: (context, t, child) => Opacity(
-        opacity: t,
-        child: Transform.translate(
-          offset: Offset(0, 14 * (1 - t)),
-          child: child,
-        ),
+  Widget _seat(BuildContext context, int seat, String label) {
+    final seen = viewed.contains(seat);
+    return Chunky(
+      key: ValueKey('seat-$seat'),
+      onPressed: seen ? null : () => onPick(seat),
+      outline: rule,
+      radius: 22,
+      minHeight: 124,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          SeatBadge(seat, done: seen),
+          const SizedBox(height: 8),
+          Text(
+            label,
+            textAlign: TextAlign.center,
+            style: heading(17, color: seen ? muted : ink),
+          ),
+          if (seen)
+            Text(
+              context.l10n.sealedCard,
+              textAlign: TextAlign.center,
+              style: const TextStyle(fontSize: 12, color: muted),
+            ),
+        ],
       ),
-      child: child,
     );
   }
 }
 
-/// The private card. Flips in 3D between a patterned back and the secret face.
-/// The face is only built while it is turned towards the player.
+/// The private card. Flips in 3D between the mascot and the secret.
+///
+/// The secret is only built while it is turned towards the player. Spies and
+/// word holders get the same layout and colors, so a glance from the side
+/// gives nobody away.
 class SpoilerCard extends StatelessWidget {
   const SpoilerCard({
     super.key,
     required this.revealed,
     required this.onTap,
+    required this.cover,
     required this.title,
     required this.caption,
-    this.isSpy = false,
+    this.category,
     this.animate = true,
   });
 
@@ -140,9 +92,10 @@ class SpoilerCard extends StatelessWidget {
   /// the foreground.
   final bool animate;
   final bool revealed;
+  final Widget cover;
   final String title;
   final String caption;
-  final bool isSpy;
+  final String? category;
   final VoidCallback onTap;
 
   @override
@@ -160,123 +113,58 @@ class SpoilerCard extends StatelessWidget {
         child: Transform(
           alignment: Alignment.center,
           transform: Matrix4.rotationY(showFace ? math.pi : 0),
-          child: _surface(context, showFace),
+          child: GestureDetector(
+            onTap: onTap,
+            child: showFace ? _face() : cover,
+          ),
         ),
       );
     },
   );
 
-  Widget _surface(BuildContext context, bool face) => DecoratedBox(
-    decoration: BoxDecoration(
-      borderRadius: BorderRadius.circular(22),
-      boxShadow: const [
-        BoxShadow(
-          color: Color(0x33173D32),
-          blurRadius: 24,
-          offset: Offset(0, 12),
-        ),
-      ],
-    ),
-    child: Material(
-      color: face && isSpy ? brick : forest,
-      borderRadius: BorderRadius.circular(22),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: CustomPaint(
-          painter: face ? null : const _CardCover(),
-          child: Container(
-            constraints: const BoxConstraints(minHeight: 320),
-            margin: const EdgeInsets.all(10),
-            padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 16),
-            decoration: BoxDecoration(
-              border: Border.all(color: const Color(0x66FFE9AB)),
-              borderRadius: BorderRadius.circular(14),
-            ),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                if (face) ...[
-                  Icon(
-                    isSpy ? Icons.theater_comedy_outlined : Icons.key_rounded,
-                    color: cream,
-                    size: 34,
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    title,
-                    textAlign: TextAlign.center,
-                    style: heading(32, color: cream),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    caption,
-                    textAlign: TextAlign.center,
-                    style: const TextStyle(color: Colors.white, fontSize: 15),
-                  ),
-                  const SizedBox(height: 22),
-                ] else ...[
-                  const JebenaMark(size: 72),
-                  const SizedBox(height: 22),
-                ],
-                _Pill(
-                  icon: face
-                      ? Icons.visibility_off_outlined
-                      : Icons.touch_app_outlined,
-                  label: face ? context.l10n.hideCard : context.l10n.showCard,
-                ),
-              ],
-            ),
-          ),
-        ),
+  Widget _face() {
+    final category = this.category;
+    return Container(
+      width: double.infinity,
+      constraints: const BoxConstraints(minHeight: 270),
+      padding: const EdgeInsets.symmetric(vertical: 28, horizontal: 20),
+      decoration: BoxDecoration(
+        color: paper,
+        borderRadius: BorderRadius.circular(28),
+        boxShadow: const [BoxShadow(color: forestEdge, offset: Offset(0, 7))],
       ),
-    ),
-  );
-}
-
-class _Pill extends StatelessWidget {
-  const _Pill({required this.icon, required this.label});
-  final IconData icon;
-  final String label;
-
-  @override
-  Widget build(BuildContext context) => DecoratedBox(
-    decoration: BoxDecoration(
-      color: cream,
-      borderRadius: BorderRadius.circular(20),
-    ),
-    child: Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 9),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Icon(icon, color: ink, size: 18),
-          const SizedBox(width: 8),
-          Flexible(
-            child: Text(label, textAlign: TextAlign.center, style: heading(15)),
+          Text(title, textAlign: TextAlign.center, style: heading(36)),
+          if (category != null) ...[
+            const SizedBox(height: 12),
+            DecoratedBox(
+              decoration: BoxDecoration(
+                color: cream,
+                borderRadius: BorderRadius.circular(13),
+              ),
+              child: Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 14,
+                  vertical: 7,
+                ),
+                child: Text(
+                  category,
+                  textAlign: TextAlign.center,
+                  style: heading(15),
+                ),
+              ),
+            ),
+          ],
+          const SizedBox(height: 14),
+          Text(
+            caption,
+            textAlign: TextAlign.center,
+            style: const TextStyle(color: muted, fontSize: 16, height: 1.55),
           ),
         ],
       ),
-    ),
-  );
-}
-
-class _CardCover extends CustomPainter {
-  const _CardCover();
-  @override
-  void paint(Canvas canvas, Size size) {
-    final stroke = Paint()
-      ..color = const Color(0x184FCA9B)
-      ..strokeWidth = 3;
-    for (var x = -size.height; x < size.width; x += 14) {
-      canvas.drawLine(
-        Offset(x, size.height),
-        Offset(x + size.height, 0),
-        stroke,
-      );
-    }
+    );
   }
-
-  @override
-  bool shouldRepaint(_CardCover oldDelegate) => false;
 }

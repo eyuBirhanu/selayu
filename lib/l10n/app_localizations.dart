@@ -104,12 +104,6 @@ abstract class AppLocalizations {
   /// **'Selayu'**
   String get appName;
 
-  /// No description provided for @edition.
-  ///
-  /// In en, this message translates to:
-  /// **'Amharic edition'**
-  String get edition;
-
   /// No description provided for @aboutTitle.
   ///
   /// In en, this message translates to:
@@ -209,14 +203,8 @@ abstract class AppLocalizations {
   /// No description provided for @posterTitle.
   ///
   /// In en, this message translates to:
-  /// **'Who’s\nthe spy?'**
+  /// **'Who’s the spy?'**
   String get posterTitle;
-
-  /// No description provided for @posterCopy.
-  ///
-  /// In en, this message translates to:
-  /// **'Some players know the word. Others have to bluff.\nListen to the clues and find out who.'**
-  String get posterCopy;
 
   /// No description provided for @ruleSetup.
   ///
@@ -284,24 +272,6 @@ abstract class AppLocalizations {
   /// **', '**
   String get listSeparator;
 
-  /// No description provided for @setup.
-  ///
-  /// In en, this message translates to:
-  /// **'Game setup'**
-  String get setup;
-
-  /// No description provided for @groupSizeQuestion.
-  ///
-  /// In en, this message translates to:
-  /// **'How many are playing?'**
-  String get groupSizeQuestion;
-
-  /// No description provided for @playerRange.
-  ///
-  /// In en, this message translates to:
-  /// **'{min}–{max} players'**
-  String playerRange(int min, int max);
-
   /// No description provided for @removePlayer.
   ///
   /// In en, this message translates to:
@@ -337,12 +307,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Word packs'**
   String get wordPacks;
-
-  /// No description provided for @choosePacks.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose packs'**
-  String get choosePacks;
 
   /// No description provided for @packSummary.
   ///
@@ -467,7 +431,7 @@ abstract class AppLocalizations {
   /// No description provided for @handoffHelp.
   ///
   /// In en, this message translates to:
-  /// **'Keep the screen to yourself. Your secret is under the cover.'**
+  /// **'Make sure nobody else can see the screen.'**
   String get handoffHelp;
 
   /// No description provided for @hideCard.
@@ -481,12 +445,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap to uncover'**
   String get showCard;
-
-  /// No description provided for @seatingHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Count around the group from 1 in seating order before you begin.'**
-  String get seatingHelp;
 
   /// No description provided for @clueProgress.
   ///
@@ -545,8 +503,8 @@ abstract class AppLocalizations {
   /// No description provided for @resultBody.
   ///
   /// In en, this message translates to:
-  /// **'The spy was {player}.\nThe secret word was «{word}».'**
-  String resultBody(String player, String word);
+  /// **'The spy was {player}.'**
+  String resultBody(String player);
 
   /// No description provided for @scoreAfter.
   ///
@@ -638,18 +596,6 @@ abstract class AppLocalizations {
   /// **'Switch to Amharic'**
   String get changeLanguage;
 
-  /// No description provided for @spyCountLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Number of spies'**
-  String get spyCountLabel;
-
-  /// No description provided for @spyCountHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'At least two players get the word.'**
-  String get spyCountHelp;
-
   /// No description provided for @fewerSpies.
   ///
   /// In en, this message translates to:
@@ -679,18 +625,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Put the phone where the group can see it and start the clue round.'**
   String get readyForClues;
-
-  /// No description provided for @passBackHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Remember your card, then return to the table before passing the phone.'**
-  String get passBackHelp;
-
-  /// No description provided for @chooseCardHelp.
-  ///
-  /// In en, this message translates to:
-  /// **'Anyone can go next. Tap your name or number and take the phone.'**
-  String get chooseCardHelp;
 
   /// No description provided for @viewedProgress.
   ///
@@ -737,8 +671,8 @@ abstract class AppLocalizations {
   /// No description provided for @multiResultBody.
   ///
   /// In en, this message translates to:
-  /// **'The spies were {players}.\nThe secret word was «{word}».'**
-  String multiResultBody(String players, String word);
+  /// **'The spies were {players}.'**
+  String multiResultBody(String players);
 
   /// No description provided for @spiesScore.
   ///
@@ -751,6 +685,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Privacy policy'**
   String get privacyPolicy;
+
+  /// No description provided for @players.
+  ///
+  /// In en, this message translates to:
+  /// **'Players'**
+  String get players;
+
+  /// No description provided for @spies.
+  ///
+  /// In en, this message translates to:
+  /// **'Spies'**
+  String get spies;
+
+  /// No description provided for @secretWord.
+  ///
+  /// In en, this message translates to:
+  /// **'The secret word'**
+  String get secretWord;
+
+  /// No description provided for @categoryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Show the spy the category'**
+  String get categoryHint;
+
+  /// No description provided for @categoryHintHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Makes bluffing easier.'**
+  String get categoryHintHelp;
+
+  /// No description provided for @categoryIs.
+  ///
+  /// In en, this message translates to:
+  /// **'Category: {name}'**
+  String categoryIs(String name);
 }
 
 class _AppLocalizationsDelegate

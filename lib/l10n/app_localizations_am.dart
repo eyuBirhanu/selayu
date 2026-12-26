@@ -12,9 +12,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get appName => 'ሰላዩ';
 
   @override
-  String get edition => 'የአማርኛ እትም';
-
-  @override
   String get aboutTitle => 'ስለ ሰላዩ';
 
   @override
@@ -70,11 +67,7 @@ class AppLocalizationsAm extends AppLocalizations {
   String get rules => 'የጨዋታ ደንብ';
 
   @override
-  String get posterTitle => 'ሰላዩ\nማነው?';
-
-  @override
-  String get posterCopy =>
-      'አንዳንዶች ቃሉን ያውቃሉ። ሌሎቹ ያስመስላሉ።\nፍንጮቹን አዳምጡና ማን እንደሆኑ ፈልጉ።';
+  String get posterTitle => 'ሰላዩ ማነው?';
 
   @override
   String get ruleSetup => 'ቡድናችሁን አዘጋጁ';
@@ -114,17 +107,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get listSeparator => '፣ ';
 
   @override
-  String get setup => 'የጨዋታ ዝግጅት';
-
-  @override
-  String get groupSizeQuestion => 'ስንት ተጫዋቾች ናችሁ?';
-
-  @override
-  String playerRange(int min, int max) {
-    return 'ከ$min እስከ $max ተጫዋቾች';
-  }
-
-  @override
   String get removePlayer => 'ተጫዋች ቀንስ';
 
   @override
@@ -141,9 +123,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get wordPacks => 'የቃላት ምድቦች';
-
-  @override
-  String get choosePacks => 'ምድብ ምረጥ';
 
   @override
   String packSummary(int count, int words) {
@@ -220,16 +199,13 @@ class AppLocalizationsAm extends AppLocalizations {
   String get wordHelp => 'የሚስጥር ቃልዎ ይህ ነው። ያስታውሱት።';
 
   @override
-  String get handoffHelp => 'ማያ ገጹን ለብቻዎ ይዩ። ሚስጥርዎ ከሽፋኑ ስር ነው።';
+  String get handoffHelp => 'ማያ ገጹን ለብቻዎ ይዩ።';
 
   @override
   String get hideCard => 'ለመሸፈን ይንኩ';
 
   @override
   String get showCard => 'ለመግለጥ ይንኩ';
-
-  @override
-  String get seatingHelp => 'ከመጀመራችሁ በፊት በተቀመጣችሁበት ቅደም ተከተል ከ1 ጀምራችሁ ተቆጠሩ።';
 
   @override
   String clueProgress(int number, int total) {
@@ -278,8 +254,8 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String resultBody(String player, String word) {
-    return 'ሰላዩ «$player» ነበር።\nየሚስጥር ቃሉ «$word» ነበር።';
+  String resultBody(String player) {
+    return 'ሰላዩ «$player» ነበር።';
   }
 
   @override
@@ -334,12 +310,6 @@ class AppLocalizationsAm extends AppLocalizations {
   String get changeLanguage => 'ወደ እንግሊዝኛ ቀይር';
 
   @override
-  String get spyCountLabel => 'የሰላዮች ብዛት';
-
-  @override
-  String get spyCountHelp => 'ቢያንስ ሁለት ተጫዋቾች ቃሉን ያገኛሉ።';
-
-  @override
   String get fewerSpies => 'ሰላይ ቀንስ';
 
   @override
@@ -353,12 +323,6 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get readyForClues => 'ስልኩን ሁሉም በሚያዩበት ቦታ አስቀምጡና ፍንጭ መስጠት ጀምሩ።';
-
-  @override
-  String get passBackHelp => 'ካርድዎን ያስታውሱ። ስልኩን ከማስተላለፍዎ በፊት ወደ ካርዶቹ ይመለሱ።';
-
-  @override
-  String get chooseCardHelp => 'ማንም መጀመር ይችላል። ስምዎን ወይም ቁጥርዎን ይምረጡና ስልኩን ይያዙ።';
 
   @override
   String viewedProgress(int seen, int total) {
@@ -388,8 +352,8 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
-  String multiResultBody(String players, String word) {
-    return 'ሰላዮቹ «$players» ነበሩ።\nየሚስጥር ቃሉ «$word» ነበር።';
+  String multiResultBody(String players) {
+    return 'ሰላዮቹ «$players» ነበሩ።';
   }
 
   @override
@@ -399,4 +363,24 @@ class AppLocalizationsAm extends AppLocalizations {
 
   @override
   String get privacyPolicy => 'የግላዊነት ፖሊሲ';
+
+  @override
+  String get players => 'ተጫዋቾች';
+
+  @override
+  String get spies => 'ሰላዮች';
+
+  @override
+  String get secretWord => 'የሚስጥር ቃሉ';
+
+  @override
+  String get categoryHint => 'ለሰላዩ ምድቡን አሳይ';
+
+  @override
+  String get categoryHintHelp => 'ማስመሰልን ቀላል ያደርጋል።';
+
+  @override
+  String categoryIs(String name) {
+    return 'ምድብ፦ $name';
+  }
 }

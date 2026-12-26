@@ -34,6 +34,7 @@ class _GameSetupState extends State<GameSetup> {
   final _names = List.filled(maxPlayers, '');
   int _players = 4;
   int _spies = 1;
+  bool _showCategory = false;
   Set<WordPack> _packs = WordPack.topics.toSet();
 
   void _setPlayers(int count) => setState(() {
@@ -46,7 +47,6 @@ class _GameSetupState extends State<GameSetup> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: paper,
       builder: (_) => _NameEditor(names: _names.take(_players).toList()),
     );
     if (mounted && names != null) {
@@ -59,7 +59,6 @@ class _GameSetupState extends State<GameSetup> {
       context: context,
       isScrollControlled: true,
       useSafeArea: true,
-      backgroundColor: paper,
       builder: (_) => _TopicPicker(initial: _packs),
     );
     if (mounted && packs != null) setState(() => _packs = packs);
@@ -69,10 +68,12 @@ class _GameSetupState extends State<GameSetup> {
     final names = List<String>.unmodifiable(_names.take(_players));
     final packs = Set<WordPack>.unmodifiable(_packs);
     final spies = _spies;
+    final showCategory = _showCategory;
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => RoundTable(
           names: names,
+          showCategory: showCategory,
           deal: () =>
               _dealer.dealFromPacks(names.length, packs, spyCount: spies),
         ),
@@ -89,193 +90,205 @@ class _GameSetupState extends State<GameSetup> {
         : _packs
               .map((p) => p.displayName(context))
               .join(context.l10n.listSeparator);
-    return Material(
-      color: const Color(0xFFFFFDF6),
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(22),
-        side: const BorderSide(color: rule),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(20),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(context.l10n.setup, style: heading(25)),
-            const SizedBox(height: 20),
-            Text(context.l10n.groupSizeQuestion, style: heading(17)),
-            const SizedBox(height: 4),
-            Text(
-              context.l10n.playerRange(minPlayers, maxPlayers),
-              style: const TextStyle(color: muted, fontSize: 13),
-            ),
-            const SizedBox(height: 10),
-            Wrap(
-              spacing: 10,
-              runSpacing: 6,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                DecoratedBox(
-                  decoration: BoxDecoration(
-                    color: paper,
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: rule),
-                  ),
-                  child: Row(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      IconButton(
-                        tooltip: context.l10n.removePlayer,
-                        onPressed: _players == minPlayers
-                            ? null
-                            : () => _setPlayers(_players - 1),
-                        icon: const Icon(Icons.remove_rounded, size: 19),
-                      ),
-                      const SizedBox(
-                        height: 20,
-                        child: VerticalDivider(width: 1, color: rule),
-                      ),
-                      Tooltip(
-                        message: context.l10n.chooseSize,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 10),
-                          child: DropdownButtonHideUnderline(
-                            child: DropdownButton<int>(
-                              value: _players,
-                              menuMaxHeight: 320,
-                              borderRadius: BorderRadius.circular(12),
-                              style: heading(
-                                18,
-                              ).copyWith(fontFamily: 'Noto Sans Ethiopic'),
-                              items: [
-                                for (var i = minPlayers; i <= maxPlayers; i++)
-                                  DropdownMenuItem(value: i, child: Text('$i')),
-                              ],
-                              onChanged: (value) {
-                                if (value != null) {
-                                  _setPlayers(value);
-                                }
-                              },
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                OutlinedButton.icon(
-                  onPressed: _players < maxPlayers
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Material(
+          color: paper,
+          clipBehavior: Clip.antiAlias,
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(24),
+            side: const BorderSide(color: rule, width: 2),
+          ),
+          child: Column(
+            children: [
+              _SettingRow(
+                title: context.l10n.players,
+                trailing: _Stepper(
+                  lessTooltip: context.l10n.removePlayer,
+                  moreTooltip: context.l10n.addPlayer,
+                  onLess: _players > minPlayers
+                      ? () => _setPlayers(_players - 1)
+                      : null,
+                  onMore: _players < maxPlayers
                       ? () => _setPlayers(_players + 1)
                       : null,
-                  style: OutlinedButton.styleFrom(
-                    minimumSize: const Size(0, 48),
-                    side: const BorderSide(color: rule),
-                    backgroundColor: const Color(0xFFE8F0E3),
-                  ),
-                  icon: const Icon(Icons.person_add_alt_1_outlined, size: 18),
-                  label: Text(context.l10n.addPlayer),
-                ),
-              ],
-            ),
-            const SizedBox(height: 6),
-            ListTile(
-              contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.badge_outlined, color: forest),
-              title: Text(context.l10n.playerNames),
-              subtitle: Text(
-                named.isEmpty
-                    ? context.l10n.optionalNames
-                    : named.join(context.l10n.listSeparator),
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-              ),
-              trailing: const Icon(Icons.edit_outlined, size: 18),
-              onTap: _editNames,
-            ),
-            const Divider(color: rule, height: 22),
-            Row(
-              children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(context.l10n.spyCountLabel, style: heading(17)),
-                      Text(
-                        context.l10n.spyCountHelp,
-                        style: const TextStyle(color: muted, fontSize: 13),
+                  value: Tooltip(
+                    message: context.l10n.chooseSize,
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<int>(
+                        value: _players,
+                        menuMaxHeight: 320,
+                        isDense: true,
+                        iconSize: 18,
+                        iconEnabledColor: muted,
+                        dropdownColor: paper,
+                        borderRadius: BorderRadius.circular(16),
+                        style: heading(
+                          20,
+                        ).copyWith(fontFamily: 'Noto Sans Ethiopic'),
+                        items: [
+                          for (var i = minPlayers; i <= maxPlayers; i++)
+                            DropdownMenuItem(value: i, child: Text('$i')),
+                        ],
+                        onChanged: (value) {
+                          if (value != null) _setPlayers(value);
+                        },
                       ),
-                    ],
+                    ),
                   ),
                 ),
-                IconButton(
-                  tooltip: context.l10n.fewerSpies,
-                  icon: const Icon(Icons.remove_rounded),
-                  onPressed: _spies > 1 ? () => setState(() => _spies--) : null,
-                ),
-                Semantics(
-                  liveRegion: true,
-                  child: Text('$_spies', style: heading(19)),
-                ),
-                IconButton(
-                  tooltip: context.l10n.moreSpies,
-                  icon: const Icon(Icons.add_rounded),
-                  onPressed: _spies < maxSpiesFor(_players)
+              ),
+              _SettingRow(
+                title: context.l10n.spies,
+                trailing: _Stepper(
+                  lessTooltip: context.l10n.fewerSpies,
+                  moreTooltip: context.l10n.moreSpies,
+                  onLess: _spies > 1 ? () => setState(() => _spies--) : null,
+                  onMore: _spies < maxSpiesFor(_players)
                       ? () => setState(() => _spies++)
                       : null,
-                ),
-              ],
-            ),
-            const Divider(color: rule, height: 22),
-            Row(
-              children: [
-                Expanded(
-                  child: Text(context.l10n.wordPacks, style: heading(17)),
-                ),
-                TextButton(
-                  onPressed: _chooseTopics,
-                  child: Text(context.l10n.choosePacks),
-                ),
-              ],
-            ),
-            Material(
-              color: const Color(0xFFF6EFDB),
-              borderRadius: BorderRadius.circular(14),
-              child: ListTile(
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(14),
-                ),
-                onTap: _chooseTopics,
-                leading: CircleAvatar(
-                  backgroundColor: cream,
-                  foregroundColor: ink,
-                  child: Icon(
-                    _packs.length == 1
-                        ? _packIcons[_packs.single]
-                        : Icons.style_outlined,
+                  value: Semantics(
+                    liveRegion: true,
+                    child: Text('$_spies', style: heading(20)),
                   ),
                 ),
-                title: Text(
-                  topicName,
-                  style: heading(15),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                ),
-                subtitle: Text(
-                  context.l10n.packSummary(_packs.length, _wordCount(_packs)),
-                ),
-                trailing: const Icon(Icons.chevron_right_rounded),
               ),
-            ),
-            const SizedBox(height: 22),
-            PrimaryAction(
-              context.l10n.startGame,
-              Icons.play_arrow_rounded,
-              _play,
-            ),
-          ],
+              _SettingRow(
+                title: context.l10n.wordPacks,
+                subtitle: topicName,
+                detail: context.l10n.packSummary(
+                  _packs.length,
+                  _wordCount(_packs),
+                ),
+                trailing: const Icon(Icons.chevron_right_rounded, color: muted),
+                onTap: _chooseTopics,
+              ),
+              _SettingRow(
+                title: context.l10n.playerNames,
+                subtitle: named.isEmpty
+                    ? context.l10n.optionalNames
+                    : named.join(context.l10n.listSeparator),
+                trailing: const Icon(Icons.chevron_right_rounded, color: muted),
+                onTap: _editNames,
+              ),
+              MergeSemantics(
+                child: _SettingRow(
+                  last: true,
+                  title: context.l10n.categoryHint,
+                  subtitle: context.l10n.categoryHintHelp,
+                  trailing: Switch(
+                    value: _showCategory,
+                    activeTrackColor: forest,
+                    onChanged: (value) => setState(() => _showCategory = value),
+                  ),
+                  onTap: () => setState(() => _showCategory = !_showCategory),
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
+        const SizedBox(height: 18),
+        PrimaryAction(context.l10n.startGame, _play, warm: true),
+      ],
     );
   }
+}
+
+class _SettingRow extends StatelessWidget {
+  const _SettingRow({
+    required this.title,
+    required this.trailing,
+    this.subtitle,
+    this.detail,
+    this.onTap,
+    this.last = false,
+  });
+  final String title;
+  final Widget trailing;
+  final String? subtitle;
+  final String? detail;
+  final VoidCallback? onTap;
+  final bool last;
+
+  @override
+  Widget build(BuildContext context) => InkWell(
+    onTap: onTap,
+    child: Container(
+      constraints: const BoxConstraints(minHeight: 64),
+      padding: const EdgeInsets.fromLTRB(16, 9, 12, 9),
+      decoration: BoxDecoration(
+        border: last
+            ? null
+            : const Border(bottom: BorderSide(color: rule, width: 2)),
+      ),
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(title, style: heading(17)),
+                for (final line in [?subtitle, ?detail])
+                  Text(
+                    line,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(color: muted, fontSize: 14),
+                  ),
+              ],
+            ),
+          ),
+          const SizedBox(width: 8),
+          trailing,
+        ],
+      ),
+    ),
+  );
+}
+
+class _Stepper extends StatelessWidget {
+  const _Stepper({
+    required this.lessTooltip,
+    required this.moreTooltip,
+    required this.onLess,
+    required this.onMore,
+    required this.value,
+  });
+  final String lessTooltip;
+  final String moreTooltip;
+  final VoidCallback? onLess;
+  final VoidCallback? onMore;
+  final Widget value;
+
+  Widget _button(String tooltip, IconData icon, VoidCallback? onPressed) =>
+      Tooltip(
+        message: tooltip,
+        child: SizedBox(
+          width: 48,
+          child: Chunky(
+            onPressed: onPressed,
+            outline: rule,
+            foreground: forest,
+            radius: 14,
+            padding: EdgeInsets.zero,
+            child: Icon(icon, size: 22),
+          ),
+        ),
+      );
+
+  @override
+  Widget build(BuildContext context) => Row(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      _button(lessTooltip, Icons.remove_rounded, onLess),
+      ConstrainedBox(
+        constraints: const BoxConstraints(minWidth: 54),
+        child: Center(widthFactor: 1, child: value),
+      ),
+      _button(moreTooltip, Icons.add_rounded, onMore),
+    ],
+  );
 }
 
 class _NameEditor extends StatefulWidget {
@@ -306,7 +319,6 @@ class _NameEditorState extends State<_NameEditor> {
       description: context.l10n.namesHelp,
       action: PrimaryAction(
         context.l10n.saveNames,
-        Icons.check_rounded,
         () =>
             Navigator.pop(context, _fields.map((f) => f.text.trim()).toList()),
       ),
@@ -326,7 +338,7 @@ class _NameEditorState extends State<_NameEditor> {
                   counterText: '',
                   prefixIcon: const Icon(Icons.person_outline_rounded),
                   border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
+                    borderRadius: BorderRadius.circular(16),
                   ),
                 ),
               ),
@@ -361,7 +373,6 @@ class _TopicPickerState extends State<_TopicPicker> {
     description: context.l10n.choosePacksHelp,
     action: PrimaryAction(
       context.l10n.savePacks(_wordCount(_choices)),
-      Icons.check_rounded,
       _choices.isEmpty ? null : () => Navigator.pop(context, _choices),
     ),
     content: Column(
@@ -418,22 +429,19 @@ class _TopicTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
     selected: selected,
-    child: OutlinedButton(
-      style: OutlinedButton.styleFrom(
-        backgroundColor: selected ? const Color(0xFFE4EDDD) : Colors.white,
-        side: BorderSide(color: selected ? forest : rule),
-        foregroundColor: ink,
-        minimumSize: const Size(0, 56),
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-      ),
+    child: Chunky(
+      face: selected ? mint : paper,
+      edge: selected ? forest : rule,
+      outline: selected ? forest : rule,
+      minHeight: 60,
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       onPressed: onTap,
       child: Row(
         children: [
-          Icon(icon, size: 19),
+          Icon(icon, size: 20, color: selected ? forest : muted),
           const SizedBox(width: 8),
-          Expanded(child: Text(label)),
-          if (selected) const Icon(Icons.check_circle, size: 16),
+          Expanded(child: Text(label, style: heading(15))),
+          if (selected) const Icon(Icons.check_circle, size: 18, color: forest),
         ],
       ),
     ),

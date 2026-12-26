@@ -1,15 +1,22 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 
-const ink = Color(0xFF173D32);
-const forest = Color(0xFF184D3C);
-const paper = Color(0xFFF7F4EB);
-const cream = Color(0xFFFFE9AB);
-const ochre = Color(0xFFF5C55C);
-const muted = Color(0xFF57675C);
-const rule = Color(0xFFD7DBCD);
-const brick = Color(0xFFAB4B39);
+const ink = Color(0xFF30253E);
+const forest = Color(0xFF1F7A57);
+const forestEdge = Color(0xFF155C40);
+const mint = Color(0xFFE8F6EF);
+const paper = Color(0xFFFFFFFF);
+const gold = Color(0xFFFFC554);
+const goldEdge = Color(0xFFDE9C22);
+const cream = Color(0xFFFFF1CC);
+const coral = Color(0xFFF0907B);
+const muted = Color(0xFF6B6178);
+const rule = Color(0xFFE6E0D4);
+
+/// Seat colors. Each player keeps the same one for the whole round.
+const seatColors = [gold, Color(0xFF7CC6A6), coral, Color(0xFFB9A5DB)];
 
 TextStyle heading(double size, {Color color = ink}) => TextStyle(
   fontSize: size,
@@ -46,7 +53,8 @@ class JebenaIcon extends CustomPainter {
     canvas.restore();
   }
 
-  static void drawPot(Canvas c) {
+  /// [blink] closes the eyes and [lift] raises the lid, both from 0 to 1.
+  static void drawPot(Canvas c, {double blink = 0, double lift = 0}) {
     final body = Paint()..color = plum;
     final handle = Path()
       ..moveTo(58, 45)
@@ -74,6 +82,10 @@ class JebenaIcon extends CustomPainter {
       ..cubicTo(46, 41, 46, 33, 41, 25)
       ..close();
     c.drawPath(pot, body);
+    c.save();
+    c.translate(49, 25 - lift * 4);
+    c.rotate(lift * .16);
+    c.translate(-49, -25);
     final lid = Path()
       ..moveTo(38, 25)
       ..quadraticBezierTo(38, 21, 45, 19)
@@ -91,6 +103,7 @@ class JebenaIcon extends CustomPainter {
         ..strokeWidth = 2
         ..color = gold,
     );
+    c.restore();
     final mask = Path()
       ..moveTo(27, 60)
       ..cubicTo(39, 59, 57, 55, 72, 54)
@@ -99,21 +112,30 @@ class JebenaIcon extends CustomPainter {
       ..quadraticBezierTo(46, 74, 35, 69)
       ..close();
     c.drawPath(mask, Paint()..color = ivory);
-    c.drawPath(
+    void eye(Offset center, Path shape) {
+      c.save();
+      c.translate(center.dx, center.dy);
+      c.scale(1, 1 - blink * .85);
+      c.translate(-center.dx, -center.dy);
+      c.drawPath(shape, body);
+      c.restore();
+    }
+
+    eye(
+      const Offset(39, 63),
       Path()
         ..moveTo(33, 62)
         ..lineTo(45, 61)
         ..quadraticBezierTo(41, 68, 33, 62)
         ..close(),
-      body,
     );
-    c.drawPath(
+    eye(
+      const Offset(61, 60),
       Path()
         ..moveTo(56, 60)
         ..lineTo(67, 56.8)
         ..quadraticBezierTo(65, 64, 56, 60)
         ..close(),
-      body,
     );
     c.drawPath(
       Path()
@@ -131,135 +153,295 @@ class JebenaIcon extends CustomPainter {
   bool shouldRepaint(JebenaIcon oldDelegate) => false;
 }
 
-/// A fan of printed playing cards. Drawn in logical units to stay crisp at
-/// every size, including when the layout changes from a phone to a tablet.
-class DeckArt extends CustomPainter {
-  const DeckArt();
+/// The jebena spy. It blinks and hops now and then, and when tapped.
+class Mascot extends StatefulWidget {
+  const Mascot({
+    super.key,
+    this.size = 190,
+    this.tilt = 0,
+    this.shadow = const Color(0xFFEADFC4),
+  });
+  final double size;
+  final double tilt;
+  final Color shadow;
 
   @override
-  void paint(Canvas canvas, Size size) {
-    final scale = math.min(size.width / 280, size.height / 216);
-    canvas.translate(size.width / 2, size.height / 2);
-    canvas.scale(scale);
-    final wash = Paint()
-      ..color = const Color(0xFF3C6856)
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 0.7;
-    for (var r = 82.0; r < 145; r += 12) {
-      canvas.drawCircle(Offset.zero, r, wash);
-    }
-    canvas.save();
-    canvas.translate(46, 0);
-    canvas.rotate(.29);
-    _card(canvas, const Color(0xFFB9644E), const Color(0xFFFFCD96), false);
-    canvas.restore();
-    canvas.save();
-    canvas.translate(-30, 1);
-    canvas.rotate(-.22);
-    _card(canvas, ochre, ink, true);
-    canvas.restore();
-    _star(canvas, const Offset(-115, -57), 9, cream);
-    _star(canvas, const Offset(112, 44), 6, cream);
-    _star(canvas, const Offset(91, -75), 4, ochre);
-  }
-
-  void _card(Canvas canvas, Color stock, Color print, bool face) {
-    const bounds = Rect.fromLTWH(-52, -76, 104, 152);
-    final outer = RRect.fromRectAndRadius(bounds, const Radius.circular(8));
-    final border = Paint()
-      ..color = print
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = 1.4;
-    canvas.drawRRect(
-      outer.shift(const Offset(4, 5)),
-      Paint()..color = const Color(0x880F2C26),
-    );
-    canvas.drawRRect(outer, Paint()..color = stock);
-    canvas.drawRRect(outer.deflate(5), border);
-    canvas.drawRRect(outer.deflate(8), border..strokeWidth = .65);
-    if (face) {
-      for (var i = 0; i < 32; i++) {
-        final a = math.pi * 2 * i / 32;
-        final axis = Offset(math.cos(a), math.sin(a));
-        canvas.drawLine(
-          Offset(axis.dx * 31, axis.dy * 24),
-          Offset(axis.dx * 38, axis.dy * (i.isEven ? 49 : 41)),
-          border..strokeWidth = 1.15,
-        );
-      }
-      canvas.save();
-      canvas.scale(.76);
-      canvas.translate(-50, -50);
-      JebenaIcon.drawPot(canvas);
-      canvas.restore();
-    } else {
-      for (var y = -54; y <= 54; y += 18) {
-        for (var x = -27; x <= 27; x += 18) {
-          final tile = Path()
-            ..moveTo(x.toDouble(), y - 6.0)
-            ..relativeLineTo(6, 6)
-            ..relativeLineTo(-6, 6)
-            ..relativeLineTo(-6, -6)
-            ..close();
-          canvas.drawPath(tile, border);
-        }
-      }
-    }
-    _star(canvas, const Offset(-33, -55), 6, print);
-    _star(canvas, const Offset(33, 55), 6, print);
-  }
-
-  void _star(Canvas canvas, Offset center, double r, Color color) {
-    final p = Path()
-      ..moveTo(center.dx, center.dy - r)
-      ..relativeLineTo(r * .22, r * .72)
-      ..relativeLineTo(r * .78, r * .28)
-      ..relativeLineTo(-r * .78, r * .28)
-      ..relativeLineTo(-r * .22, r * .72)
-      ..relativeLineTo(-r * .22, -r * .72)
-      ..relativeLineTo(-r * .78, -r * .28)
-      ..relativeLineTo(r * .78, -r * .28)
-      ..close();
-    canvas.drawPath(p, Paint()..color = color);
-  }
-
-  @override
-  bool shouldRepaint(DeckArt oldDelegate) => false;
+  State<Mascot> createState() => _MascotState();
 }
 
-class PrimaryAction extends StatelessWidget {
-  const PrimaryAction(this.label, this.icon, this.onPressed, {super.key});
-  final String label;
-  final IconData icon;
-  final VoidCallback? onPressed;
+class _MascotState extends State<Mascot> with SingleTickerProviderStateMixin {
+  late final _motion = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 850),
+  );
+  late final Timer _idle;
+  bool _still = false;
 
   @override
-  Widget build(BuildContext context) => SizedBox(
-    width: double.infinity,
-    child: FilledButton.icon(
-      icon: Icon(icon, size: 21),
-      label: Text(label, textAlign: TextAlign.center),
-      style: FilledButton.styleFrom(
-        backgroundColor: forest,
-        foregroundColor: Colors.white,
-        minimumSize: const Size(48, 54),
-        padding: const EdgeInsets.symmetric(vertical: 13, horizontal: 16),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
-        textStyle: const TextStyle(
-          fontFamily: 'Noto Sans Ethiopic',
-          fontSize: 16,
-          fontWeight: FontWeight.w700,
+  void initState() {
+    super.initState();
+    // Short, spaced-out moves instead of a constant loop spare the battery.
+    _idle = Timer.periodic(const Duration(milliseconds: 3600), (_) => _hop());
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _still = MediaQuery.disableAnimationsOf(context);
+  }
+
+  void _hop() {
+    if (_still || !TickerMode.getValuesNotifier(context).value.enabled) return;
+    _motion.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _idle.cancel();
+    _motion.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+    child: GestureDetector(
+      onTap: _hop,
+      child: RepaintBoundary(
+        child: CustomPaint(
+          size: Size.square(widget.size),
+          painter: _MascotPainter(_motion, widget.tilt, widget.shadow),
         ),
       ),
-      onPressed: onPressed,
     ),
   );
 }
 
-/// A rounded progress bar that glides to each new value.
+class _MascotPainter extends CustomPainter {
+  const _MascotPainter(this.motion, this.tilt, this.shadow)
+    : super(repaint: motion);
+  final Animation<double> motion;
+  final double tilt;
+  final Color shadow;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final t = motion.value;
+    final arc = math.sin(math.pi * t);
+    canvas.scale(size.width / 90, size.height / 90);
+    canvas.translate(-6, -7);
+    canvas.drawOval(
+      Rect.fromCenter(
+        center: const Offset(50, 92),
+        width: 48 - arc * 10,
+        height: 5,
+      ),
+      Paint()..color = shadow,
+    );
+    canvas.translate(50, 88 - arc * 5);
+    canvas.rotate(tilt + math.sin(math.pi * 2 * t) * .045);
+    canvas.translate(-50, -88);
+    final blink = (1 - (t - .5).abs() / .16).clamp(0.0, 1.0);
+    JebenaIcon.drawPot(canvas, blink: blink, lift: arc);
+  }
+
+  @override
+  bool shouldRepaint(_MascotPainter old) =>
+      old.tilt != tilt || old.shadow != shadow;
+}
+
+/// A soft button that sits on a solid edge and sinks onto it when pressed.
+class Chunky extends StatefulWidget {
+  const Chunky({
+    super.key,
+    required this.onPressed,
+    required this.child,
+    this.face = paper,
+    this.edge = rule,
+    this.outline,
+    this.foreground = ink,
+    this.radius = 18,
+    this.minHeight = 48,
+    this.padding = const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+  });
+  final VoidCallback? onPressed;
+  final Widget child;
+  final Color face;
+  final Color edge;
+  final Color? outline;
+  final Color foreground;
+  final double radius;
+  final double minHeight;
+  final EdgeInsets padding;
+
+  @override
+  State<Chunky> createState() => _ChunkyState();
+}
+
+class _ChunkyState extends State<Chunky> {
+  static const _depth = 4.0;
+  bool _down = false;
+
+  void _press(bool down) {
+    if (_down != down) setState(() => _down = down);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final enabled = widget.onPressed != null;
+    final sunk = enabled && _down;
+    final outline = widget.outline;
+    return Listener(
+      onPointerDown: (_) => _press(true),
+      onPointerMove: (event) {
+        if (event.delta.distance > 3) _press(false);
+      },
+      onPointerUp: (_) => _press(false),
+      onPointerCancel: (_) => _press(false),
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 70),
+        margin: EdgeInsets.only(top: sunk ? _depth : 0),
+        padding: EdgeInsets.only(bottom: sunk ? 0 : _depth),
+        decoration: BoxDecoration(
+          color: enabled ? widget.edge : const Color(0xFFDCD6CB),
+          borderRadius: BorderRadius.circular(widget.radius),
+        ),
+        child: FilledButton(
+          onPressed: widget.onPressed,
+          style: FilledButton.styleFrom(
+            elevation: 0,
+            backgroundColor: widget.face,
+            foregroundColor: widget.foreground,
+            disabledBackgroundColor: const Color(0xFFF1EDE5),
+            disabledForegroundColor: const Color(0xFF8A8296),
+            minimumSize: Size(0, widget.minHeight - _depth),
+            padding: widget.padding,
+            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(widget.radius),
+              side: outline == null
+                  ? BorderSide.none
+                  : BorderSide(color: outline, width: 2),
+            ),
+            textStyle: const TextStyle(
+              fontFamily: 'Noto Sans Ethiopic',
+              fontSize: 17,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+          child: widget.child,
+        ),
+      ),
+    );
+  }
+}
+
+/// The one main action of a screen.
+class PrimaryAction extends StatelessWidget {
+  const PrimaryAction(
+    this.label,
+    this.onPressed, {
+    super.key,
+    this.warm = false,
+  });
+  final String label;
+  final VoidCallback? onPressed;
+
+  /// Gold instead of green, for the start button and green screens.
+  final bool warm;
+
+  @override
+  Widget build(BuildContext context) => SizedBox(
+    width: double.infinity,
+    child: Chunky(
+      onPressed: onPressed,
+      face: warm ? gold : forest,
+      edge: warm ? goldEdge : forestEdge,
+      foreground: warm ? ink : Colors.white,
+      minHeight: 62,
+      child: Text(
+        label,
+        textAlign: TextAlign.center,
+        style: const TextStyle(fontSize: 19, fontWeight: FontWeight.w800),
+      ),
+    ),
+  );
+}
+
+/// The numbered circle that stands for a player.
+class SeatBadge extends StatelessWidget {
+  const SeatBadge(this.seat, {super.key, this.done = false});
+  final int seat;
+  final bool done;
+
+  @override
+  Widget build(BuildContext context) => CircleAvatar(
+    radius: 21,
+    backgroundColor: done ? rule : seatColors[seat % seatColors.length],
+    child: done
+        ? const Icon(Icons.check_rounded, color: muted)
+        : Text(
+            '${seat + 1}',
+            textScaler: TextScaler.noScaling,
+            style: heading(17),
+          ),
+  );
+}
+
+/// What the mascot is saying.
+class SpeechBubble extends StatelessWidget {
+  const SpeechBubble(this.text, {super.key});
+  final String text;
+
+  @override
+  Widget build(BuildContext context) => Column(
+    mainAxisSize: MainAxisSize.min,
+    children: [
+      Container(
+        padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 13),
+        decoration: BoxDecoration(
+          color: paper,
+          border: Border.all(color: rule, width: 2),
+          borderRadius: BorderRadius.circular(22),
+        ),
+        child: Text(text, textAlign: TextAlign.center, style: heading(23)),
+      ),
+      Transform.translate(
+        offset: const Offset(0, -2),
+        child: const CustomPaint(size: Size(24, 13), painter: _BubbleTail()),
+      ),
+    ],
+  );
+}
+
+class _BubbleTail extends CustomPainter {
+  const _BubbleTail();
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final tail = Path()
+      ..moveTo(0, 0)
+      ..lineTo(size.width / 2, size.height)
+      ..lineTo(size.width, 0);
+    canvas.drawPath(tail, Paint()..color = paper);
+    canvas.drawPath(
+      tail,
+      Paint()
+        ..color = rule
+        ..style = PaintingStyle.stroke
+        ..strokeJoin = StrokeJoin.round
+        ..strokeWidth = 2,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_BubbleTail oldDelegate) => false;
+}
+
+/// A thick progress bar that glides to each new value.
 class AnimatedProgress extends StatelessWidget {
-  const AnimatedProgress(this.value, {super.key});
+  const AnimatedProgress(this.value, {super.key, this.label});
   final double value;
+  final String? label;
 
   @override
   Widget build(BuildContext context) => TweenAnimationBuilder<double>(
@@ -268,9 +450,118 @@ class AnimatedProgress extends StatelessWidget {
     curve: Curves.easeOutCubic,
     builder: (context, v, _) => LinearProgressIndicator(
       value: v,
-      backgroundColor: rule,
-      borderRadius: BorderRadius.circular(4),
-      minHeight: 6,
+      semanticsLabel: label,
+      color: gold,
+      backgroundColor: const Color(0x1F30253E),
+      borderRadius: BorderRadius.circular(8),
+      minHeight: 15,
     ),
   );
+}
+
+/// A single burst of paper confetti behind a winning result.
+class Confetti extends StatelessWidget {
+  const Confetti({super.key});
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.disableAnimationsOf(context)
+      ? const SizedBox.shrink()
+      : IgnorePointer(
+          child: TweenAnimationBuilder<double>(
+            tween: Tween(begin: 0, end: 1),
+            duration: const Duration(milliseconds: 2200),
+            builder: (context, t, _) =>
+                CustomPaint(painter: _ConfettiPainter(t), size: Size.infinite),
+          ),
+        );
+}
+
+class _ConfettiPainter extends CustomPainter {
+  const _ConfettiPainter(this.t);
+  final double t;
+  static const _colors = [forest, paper, coral, Color(0xFFB9A5DB)];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (t >= 1) return;
+    final random = math.Random(7);
+    for (var i = 0; i < 44; i++) {
+      final x = random.nextDouble() * size.width;
+      final speed = .7 + random.nextDouble() * .6;
+      final sway = math.sin(t * 9 + i) * 14;
+      canvas.save();
+      canvas.translate(
+        x + sway,
+        size.height * 1.15 * t * speed - 40 - random.nextDouble() * 120,
+      );
+      canvas.rotate(t * 8 * speed + i);
+      canvas.drawRRect(
+        RRect.fromRectAndRadius(
+          const Rect.fromLTWH(-5, -7, 10, 14),
+          const Radius.circular(3),
+        ),
+        Paint()..color = _colors[i % _colors.length],
+      );
+      canvas.restore();
+    }
+  }
+
+  @override
+  bool shouldRepaint(_ConfettiPainter old) => old.t != t;
+}
+
+/// Centers its child, and scrolls when the child is taller than the screen.
+/// New content fades and rises in.
+class CenteredScroll extends StatelessWidget {
+  const CenteredScroll({super.key, required this.child, this.top = false});
+  final Widget child;
+  final bool top;
+
+  @override
+  Widget build(BuildContext context) => LayoutBuilder(
+    builder: (context, bounds) => SingleChildScrollView(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(
+          minHeight: bounds.maxHeight,
+          minWidth: bounds.maxWidth,
+        ),
+        child: Align(
+          alignment: top ? Alignment.topCenter : Alignment.center,
+          child: Entrance(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: child,
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+}
+
+/// Fades and lifts a child into place once, shortly after it first appears.
+class Entrance extends StatelessWidget {
+  const Entrance({super.key, this.delay = Duration.zero, required this.child});
+  final Duration delay;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    const travel = Duration(milliseconds: 320);
+    final total = travel + delay;
+    final start = delay.inMicroseconds / total.inMicroseconds;
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0, end: 1),
+      duration: total,
+      curve: Interval(start, 1, curve: Curves.easeOutCubic),
+      builder: (context, t, child) => Opacity(
+        opacity: t,
+        child: Transform.translate(
+          offset: Offset(0, 14 * (1 - t)),
+          child: child,
+        ),
+      ),
+      child: child,
+    );
+  }
 }

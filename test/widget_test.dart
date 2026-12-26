@@ -6,7 +6,14 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'package:selayu/game.dart';
 import 'package:selayu/words_en.dart';
 import 'package:selayu/main.dart';
+import 'package:selayu/player_cards.dart';
 import 'package:selayu/table_style.dart';
+
+/// The button behind a label, tooltip or key, to check if it is enabled.
+FilledButton buttonIn(WidgetTester tester, Finder parent) =>
+    tester.widget<FilledButton>(
+      find.descendant(of: parent, matching: find.byType(FilledButton)),
+    );
 
 void main() {
   testWidgets('About shows the app version and developer credits', (
@@ -88,7 +95,7 @@ void main() {
       ),
     );
     expect(find.byType(CircularProgressIndicator), findsOneWidget);
-    expect(find.text('የጨዋታ ዝግጅት'), findsNothing);
+    expect(find.text('ጨዋታውን ጀምር'), findsNothing);
     startup.complete((locale: const Locale('am'), showGuide: true));
     await tester.pumpAndSettle();
 
@@ -97,14 +104,13 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await press('English');
+    await tester.tap(find.byTooltip('ወደ እንግሊዝኛ ቀይር'));
+    await tester.pumpAndSettle();
     expect(find.text('Step 1 of 3'), findsOneWidget);
-    final titleLeft = tester.getTopLeft(find.text('Find the imposters')).dx;
+    expect(find.text('Find the imposters'), findsOneWidget);
     final nextTop = tester.getTopLeft(find.text('Next')).dy;
-    expect(titleLeft, tester.getTopLeft(find.text('Step 1 of 3')).dx);
     await press('Next');
     expect(find.text('Look at your card'), findsOneWidget);
-    expect(tester.getTopLeft(find.text('Look at your card')).dx, titleLeft);
     expect(tester.getTopLeft(find.text('Next')).dy, nextTop);
     await tester.tap(find.byTooltip('Previous step'));
     await tester.pumpAndSettle();
@@ -112,7 +118,7 @@ void main() {
     await press('Next');
     await press('Next');
     await press('Set up a game');
-    expect(find.text('Game setup'), findsOneWidget);
+    expect(find.text('Start game'), findsOneWidget);
     expect(savedLanguages, [const Locale('en')]);
     expect(guideSeen, isTrue);
 
@@ -124,7 +130,7 @@ void main() {
       ),
     );
     await tester.pumpAndSettle();
-    expect(find.text('Game setup'), findsOneWidget);
+    expect(find.text('Start game'), findsOneWidget);
     expect(find.text('Skip'), findsNothing);
   });
 
@@ -143,7 +149,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('ዝለል'));
     await tester.pumpAndSettle();
-    expect(find.text('የጨዋታ ዝግጅት'), findsOneWidget);
+    expect(find.text('ጨዋታውን ጀምር'), findsOneWidget);
     expect(saved, isTrue);
   });
 
@@ -165,16 +171,12 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      if (catchSpy) {
-        await tester.tap(find.byTooltip('የጨዋታ ደንብ'));
-        await tester.pumpAndSettle();
-      } else {
-        await press('የጨዋታ ደንብ');
-      }
+      await tester.tap(find.byTooltip('የጨዋታ ደንብ'));
+      await tester.pumpAndSettle();
       await press('ገባኝ');
       await tester.tap(find.byTooltip('ተጫዋች ቀንስ'));
       await tester.pumpAndSettle();
-      await press('ምድብ ምረጥ');
+      await press('የቃላት ምድቦች');
       final pack = catchSpy ? WordPack.bible : WordPack.food;
       await press(pack.label);
       await press('ምርጫዬን አስቀምጥ · ${pack.words.length} ቃላት');
@@ -224,22 +226,20 @@ void main() {
         await press('ወደ ካርዶቹ ተመለስ');
         expect(words, findsNothing);
         expect(find.text(spyLabel), findsNothing);
-        expect(
-          tester
-              .widget<OutlinedButton>(
-                find.byKey(ValueKey('seat-${player - 1}')),
-              )
-              .onPressed,
-          isNull,
-        );
+        final seat = find.byKey(ValueKey('seat-${player - 1}'));
+        if (player != 2) {
+          expect(buttonIn(tester, seat).onPressed, isNull);
+        } else {
+          // The last card leads straight to the clue round.
+          expect(seat, findsNothing);
+        }
       }
       expect(spies, hasLength(1));
       expect(secrets, hasLength(2));
       expect(secrets.toSet(), hasLength(1));
       await press('ፍንጭ መስጠት ጀምሩ');
       await press('ወደ ድምፅ አሰጣጥ');
-      final submit = find.byWidgetPredicate((widget) => widget is FilledButton);
-      expect(tester.widget<FilledButton>(submit).onPressed, isNull);
+      expect(buttonIn(tester, find.byType(PrimaryAction)).onPressed, isNull);
       await press('ተጫዋች ${catchSpy ? spies.single : spies.single % 3 + 1}');
       await press('ውጤቱን አሳይ');
       expect(find.text(catchSpy ? 'ሰላዩን አገኛችሁ!' : 'ሰላዩ አሸነፈ!'), findsOneWidget);
@@ -248,7 +248,7 @@ void main() {
       await tester.tap(find.byTooltip('ወደ ዝግጅት ተመለስ'));
       await tester.pumpAndSettle();
       await press('ዙሩን አቋርጥ');
-      expect(find.text('የጨዋታ ዝግጅት'), findsOneWidget);
+      expect(find.text('ጨዋታውን ጀምር'), findsOneWidget);
       expect(tester.takeException(), isNull);
     });
   }
@@ -272,7 +272,7 @@ void main() {
     }
 
     Future<void> press(String text) => tap(find.text(text).last);
-    await press('English');
+    await tap(find.byTooltip('ወደ እንግሊዝኛ ቀይር'));
     expect(saved.last, const Locale('en'));
     await tap(find.byTooltip('How to play'));
     expect(find.text('Give a clue'), findsOneWidget);
@@ -281,14 +281,11 @@ void main() {
     await tap(find.byTooltip('Add one spy'));
     await tap(find.byTooltip('Remove one player'));
     for (final tooltip in ['Remove one spy', 'Add one spy']) {
-      final button = find.byWidgetPredicate(
-        (w) => w is IconButton && w.tooltip == tooltip,
-      );
-      expect(tester.widget<IconButton>(button).onPressed, isNull);
+      expect(buttonIn(tester, find.byTooltip(tooltip)).onPressed, isNull);
     }
-    await press('Add player');
+    await tap(find.byTooltip('Add player'));
     for (var count = 4; count < maxPlayers; count++) {
-      await press('Add player');
+      await tap(find.byTooltip('Add player'));
     }
     expect(
       tester
@@ -302,7 +299,7 @@ void main() {
     await tester.enterText(find.byType(TextField).at(0), 'ሰላም');
     await tester.enterText(find.byType(TextField).at(1), 'ሰላም');
     await press('Save names');
-    await press('Choose packs');
+    await press('Word packs');
     await press('Animals');
     await press('Bible');
     await press('Use selection · 90 words');
@@ -324,9 +321,9 @@ void main() {
       for (var i = 1; i <= maxPlayers; i++) i <= 2 ? '$i · ሰላም' : 'Player $i',
     ];
     for (var seat = maxPlayers - 1; seat >= 0; seat--) {
-      expect(find.text(seats[seat]), findsOneWidget);
       expect(revealedWord, findsNothing);
-      await press(seats[seat]);
+      await tap(find.byKey(ValueKey('seat-$seat')));
+      expect(find.text(seats[seat]), findsOneWidget);
       expect(find.text('You’re one of the spies!'), findsNothing);
       expect(revealedWord, findsNothing);
       await press('Tap to uncover');
@@ -369,24 +366,83 @@ void main() {
     await tester.pumpAndSettle();
     await press('Go to voting');
     for (final spy in spies) {
-      final submit = find.byWidgetPredicate((w) => w is FilledButton);
-      expect(tester.widget<FilledButton>(submit).onPressed, isNull);
-      await press(seats[spy]);
+      expect(buttonIn(tester, find.byType(PrimaryAction)).onPressed, isNull);
+      await tap(find.byKey(ValueKey('suspect-$spy')));
     }
     expect(find.text('Reveal result').hitTestable(), findsOneWidget);
     await press('Reveal result');
     expect(find.text('You found all the spies!'), findsOneWidget);
     spies.sort();
     expect(
-      find.text(
-        'The spies were ${spies.map((i) => seats[i]).join(', ')}.\nThe secret word was «$word».',
-      ),
+      find.text('The spies were ${spies.map((i) => seats[i]).join(', ')}.'),
       findsOneWidget,
     );
+    expect(find.text(word!), findsOneWidget);
     expect(find.text('Group · 1'), findsOneWidget);
     await press('Play another round');
-    expect(find.text('1 · ሰላም'), findsOneWidget);
+    expect(find.text('ሰላም'), findsNWidgets(2));
     expect(find.text('0 / 24 cards viewed'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
+
+  for (final show in [true, false]) {
+    testWidgets('category hint and identical secret screens (on = $show)', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 780);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      await tester.pumpWidget(const SelayuApp(initialLocale: Locale('en')));
+      await tester.pumpAndSettle();
+      Future<void> tap(Finder finder) async {
+        await tester.ensureVisible(finder);
+        await tester.tap(finder);
+        await tester.pumpAndSettle();
+      }
+
+      if (show) await tap(find.text('Show the spy the category'));
+      await tap(find.text('Start game'));
+      final looks = <bool, Set<Object?>>{true: {}, false: {}};
+      for (var seat = 0; seat < 4; seat++) {
+        await tap(find.byKey(ValueKey('seat-$seat')));
+        expect(find.textContaining('Category: '), findsNothing);
+        await tester.tap(find.text('Tap to uncover'));
+        await tester.pump(const Duration(milliseconds: 100));
+        // A double tap must not seal the card before it was read.
+        await tester.tap(find.text('Back to cards'));
+        await tester.pumpAndSettle();
+        final spy = find.text('You’re the spy!').evaluate().isNotEmpty;
+        expect(
+          find.textContaining('Category: '),
+          show ? findsOneWidget : findsNothing,
+        );
+        final screen = tester.widget<AnimatedContainer>(
+          find
+              .descendant(
+                of: find.byType(Scaffold),
+                matching: find.byType(AnimatedContainer),
+              )
+              .first,
+        );
+        final card = tester.widget<Container>(
+          find
+              .descendant(
+                of: find.byType(SpoilerCard),
+                matching: find.byType(Container),
+              )
+              .first,
+        );
+        looks[spy]!.add((
+          screen.decoration,
+          card.decoration,
+          find.byType(Mascot).evaluate().length,
+        ));
+        await tap(find.text('Back to cards'));
+      }
+      expect(looks[true], hasLength(1));
+      expect(looks[false], looks[true]);
+      expect(tester.takeException(), isNull);
+    });
+  }
 }
