@@ -92,7 +92,7 @@ Free and open source: github.com/eyuBirhanu/selayu
 • ያለ ኢንተርኔት ይሰራል
 • ማስታወቂያ የለውም፣ መለያ አያስፈልግም፣ መረጃ አይሰበስብም
 ```
-Same icon and feature graphic. Upload the screenshots from `listing/am`.
+Same icon. Upload the feature graphic and the screenshots from `listing/am`.
 
 ## 4. App content (Policy → App content)
 
@@ -118,10 +118,10 @@ Production → Countries/regions: **Ethiopia**, plus the diaspora: United States
 
 ```
 <en-US>
-First Play Store release. 404 words in 10 categories, including 50 Bible words. Play in Amharic or English.
+New design. The spy now gets a masked jebena card that is easy to recognise, and you can choose to show the spy the category.
 </en-US>
 <am>
-በPlay Store የመጀመሪያው እትም። 404 ቃላት በ10 ምድቦች፣ 50 የመጽሐፍ ቅዱስ ቃላትን ጨምሮ።
+አዲስ ገጽታ። የሰላዩ ካርድ አሁን በቀላሉ ይለያል፤ ከፈለጉም ለሰላዩ ምድቡን ማሳየት ይችላሉ።
 </am>
 ```
 

@@ -1,5 +1,6 @@
 // Renders every still graphic from the real game screens.
 // Usage: flutter test tool/screens_test.dart, then: cd promo && node store-art.mjs
+// Add part of a file name to draw only that, e.g. node store-art.mjs feature-graphic
 import puppeteer from 'puppeteer-core';
 import { copyFileSync, mkdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -80,10 +81,10 @@ const tabletHtml = (lang, [name, bg, fg, en, enSub, am, amSub]) => {
 };
 
 const COLORS = [GREEN, CORAL, '#8E74C4'];
-const featureHtml = `${base}<style>body{width:1024px;height:500px;background:${GOLD}}
-  .t{position:absolute;left:56px;top:46px;display:flex;align-items:baseline;gap:22px}h1{font-size:104px;line-height:1}h2{font-size:43px;font-weight:800}
+const featureHtml = (title, sub, subSize) => `${base}<style>body{width:1024px;height:500px;background:${GOLD}}
+  .t{position:absolute;left:56px;top:46px;display:flex;align-items:baseline;gap:22px}h1{font-size:104px;line-height:1;white-space:nowrap}h2{font-size:${subSize}px;font-weight:800;white-space:nowrap}
   .line{position:absolute;left:52px;right:52px;bottom:6px}.say{font-size:29px;padding:11px 24px}</style>
-  <div class="t"><h1>ሰላዩ</h1><h2>Who’s the spy?</h2></div>${lineup(COLORS)}`;
+  <div class="t"><h1>${title}</h1><h2>${sub}</h2></div>${lineup(COLORS)}`;
 
 const shareHtml = `${base}<style>body{width:1200px;height:630px;background:${GOLD}}
   h1{position:absolute;left:64px;top:44px;font-size:122px;line-height:1.05}h2{position:absolute;left:68px;top:182px;font-size:42px;font-weight:800}
@@ -100,6 +101,7 @@ const posterHtml = `${base}<style>body{width:1080px;height:1350px;background:${G
 const browser = await puppeteer.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe' });
 const page = await browser.newPage();
 async function render(html, width, height, path, options = {}) {
+  if (process.argv[2] && !path.includes(process.argv[2])) return;
   await page.setViewport({ width, height });
   await page.setContent(html, { waitUntil: 'load' });
   await page.evaluate(() => document.fonts.ready);
@@ -116,7 +118,8 @@ for (const lang of ['en', 'am']) {
     await render(`${base}<img style="display:block;width:100%" src="${screen(`phone-${lang}-${name}`)}">`, 540, 1140, `${site}/${name}-${lang}.webp`, { type: 'webp', quality: 82 });
   }
 }
-await render(featureHtml, 1024, 500, `${listing}/feature-graphic.png`);
+await render(featureHtml('ሰላዩ', 'Who’s the spy?', 43), 1024, 500, `${listing}/feature-graphic.png`);
+await render(featureHtml('ሰላዩ ማነው?', 'የአማርኛ የፓርቲ ጨዋታ', 34), 1024, 500, `${listing}/am/feature-graphic.png`);
 await render(shareHtml, 1200, 630, `${site}/share.png`);
 await render(posterHtml, 1080, 1350, `${root}/docs/screenshots/Selayu-Launch-Poster.png`);
 await browser.close();
