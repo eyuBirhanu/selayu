@@ -66,7 +66,7 @@ Free and open source: github.com/eyuBirhanu/selayu
 **Category:** Game → **Word**. Tags: Party, Word, Card, Social deduction (pick what Play offers).
 **Contact email:** your support email (required, shown publicly).
 **Website:** `https://github.com/eyuBirhanu/selayu`
-**Privacy policy:** `https://eyubirhanu.github.io/selayu/privacy-policy.html`
+**Privacy policy:** `https://selayu.eyubirhanu.site/privacy-policy.html`
 
 ## 3. Amharic listing (Store listing → Manage translations → Add Amharic – am)
 
@@ -98,7 +98,7 @@ Same icon and feature graphic. Upload the screenshots from `listing/am`.
 
 | Form | Answer |
 |---|---|
-| Privacy policy | `https://eyubirhanu.github.io/selayu/privacy-policy.html` |
+| Privacy policy | `https://selayu.eyubirhanu.site/privacy-policy.html` |
 | App access | **All functionality is available without special access** |
 | Ads | **No, my app does not contain ads** |
 | Content rating | Email, category **Game**. Answer **No** to everything: violence, sexuality, language, controlled substances, gambling, user interaction/chat, sharing location, digital purchases. Expected result: Everyone / PEGI 3 |
@@ -128,14 +128,14 @@ First Play Store release. 404 words in 10 categories, including 50 Bible words. 
 ## 7. Closed test (12 testers, 14 days)
 
 1. Testing → Closed testing → Create track → upload `Selayu-1.3.0.aab`.
-2. Testers sign up at https://eyubirhanu.github.io/selayu/ and land in the private "Selayu tester sign-ups" sheet. Add each Gmail to the "Selayu Testers" email list, mark "Added to Play" in the sheet, then email them. Play doesn't tell them itself. Aim for 20 people, since some drop out.
+2. Testers sign up at https://selayu.eyubirhanu.site/ and land in the private "Selayu tester sign-ups" sheet. Add each Gmail to the "Selayu Testers" email list, mark "Added to Play" in the sheet, then email them. Play doesn't tell them itself. Aim for 20 people, since some drop out.
 3. Each tester must open the opt-in link, accept, **install from Play**, and stay in the test for 14 days in a row. A copy from GitHub or Telegram must be uninstalled first.
 4. Message to share (Telegram / X):
 
 ```
 I'm putting Selayu on the Play Store and need testers for 14 days.
 
-Sign up here: https://eyubirhanu.github.io/selayu/
+Sign up here: https://selayu.eyubirhanu.site/
 
 Play a round or two with friends and tell me what you think. Thank you!
 ```
