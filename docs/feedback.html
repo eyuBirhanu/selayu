@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" data-send="https://script.google.com/macros/s/AKfycbxFgz-rLSW_y__246Lgy1Z3oqX5cI0OoHIzdI6EPA5ogJZDt3Bdld0QxJtNL4i7LXoY/exec">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selayu · Send feedback</title>
+<meta name="description" content="Tell us what you liked in Selayu and what we should fix.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="site/icon.png">
+<link rel="preload" href="site/selayu.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site/site.css">
+</head>
+<body>
+<header class="wrap bar">
+  <a class="brand" href="./"><img src="site/icon.png" alt="" width="44" height="44"><span>ሰላዩ</span></a>
+  <div class="switch" role="group" aria-label="Language / ቋንቋ">
+    <button type="button" data-lang="am" lang="am" aria-pressed="false">አማርኛ</button>
+    <button type="button" data-lang="en" lang="en" aria-pressed="true">English</button>
+  </div>
+</header>
+
+<main class="wrap join feedback">
+  <h1 data-am="ጨዋታው እንዴት ነበር?">How was the game?</h1>
+  <p class="sub" data-am="አንዱን ብቻ መመለስ ይበቃል።">Answering just one is fine.</p>
+  <form id="feedback" class="card" novalidate>
+    <label for="liked" data-am="ምን ወደዱ?">What did you like?</label>
+    <textarea id="liked" name="liked" rows="3" maxlength="1000" aria-describedby="empty-error"></textarea>
+    <label for="improve" data-am="ምን ግራ አጋባዎት ወይም አልሰራም?">What was confusing or didn’t work?</label>
+    <textarea id="improve" name="improve" rows="3" maxlength="1000" aria-describedby="empty-error"></textarea>
+    <label for="name" data-am="ስም (ግዴታ አይደለም)">Your name (optional)</label>
+    <input id="name" name="name" autocomplete="name" maxlength="60">
+    <input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="error" id="empty-error" role="alert" hidden data-am="ቢያንስ አንዱን ጥያቄ ይመልሱ።">Answer at least one question.</p>
+    <button class="btn gold" type="submit" data-am="ይላኩ">Send</button>
+    <p class="error" id="send-error" role="alert" hidden data-am="መላክ አልተቻለም። ኢንተርኔትዎን አረጋግጠው እንደገና ይሞክሩ።">That didn’t send. Check your internet and try again.</p>
+    <p class="note"><a href="privacy-policy.html#feedback" data-am="የግላዊነት ፖሊሲ">Privacy policy</a></p>
+  </form>
+  <div id="thanks" class="card thanks" role="status" tabindex="-1" hidden>
+    <span class="tick" aria-hidden="true"></span>
+    <h2 data-am="እናመሰግናለን!">Thank you!</h2>
+    <p data-am="አስተያየትዎ ደርሶናል።">We got your feedback.</p>
+  </div>
+</main>
+<script src="site/lang.js"></script>
+<script src="site/feedback.js"></script>
+</body>
+</html>

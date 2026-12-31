@@ -680,6 +680,12 @@ abstract class AppLocalizations {
   /// **'Spies · {wins}'**
   String spiesScore(int wins);
 
+  /// No description provided for @sendFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Send feedback'**
+  String get sendFeedback;
+
   /// No description provided for @privacyPolicy.
   ///
   /// In en, this message translates to:

@@ -97,6 +97,7 @@
   "selectionProgress": "ከ{count} ተጠርጣሪዎች {selected} ተመርጠዋል",
   "multiResultBody": "ሰላዮቹ «{players}» ነበሩ።",
   "spiesScore": "ሰላዮች · {wins}",
+  "sendFeedback": "አስተያየት ይላኩ",
   "privacyPolicy": "የግላዊነት ፖሊሲ",
   "players": "ተጫዋቾች",
   "spies": "ሰላዮች",

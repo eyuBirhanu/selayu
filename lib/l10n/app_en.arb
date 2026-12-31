@@ -238,6 +238,7 @@
       }
     }
   },
+  "sendFeedback": "Send feedback",
   "privacyPolicy": "Privacy policy",
   "players": "Players",
   "spies": "Spies",

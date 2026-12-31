@@ -362,6 +362,9 @@ class AppLocalizationsAm extends AppLocalizations {
   }
 
   @override
+  String get sendFeedback => 'አስተያየት ይላኩ';
+
+  @override
   String get privacyPolicy => 'የግላዊነት ፖሊሲ';
 
   @override

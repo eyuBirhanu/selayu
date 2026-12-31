@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:selayu/game.dart';
@@ -71,6 +72,46 @@ void main() {
       find.descendant(of: about, matching: find.text('Close')),
       findsOneWidget,
     );
+  });
+
+  testWidgets('Send feedback opens the form in the app language', (
+    tester,
+  ) async {
+    PackageInfo.setMockInitialValues(
+      appName: 'Selayu',
+      packageName: 'com.eyubirhanu.selayu',
+      version: '1.3.0',
+      buildNumber: '15',
+      buildSignature: '',
+    );
+    const channel = MethodChannel('plugins.flutter.io/url_launcher');
+    final opened = <String>[];
+    final messenger = tester.binding.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(channel, (call) async {
+      if (call.method == 'launch') {
+        opened.add((call.arguments as Map)['url'] as String);
+      }
+      return true;
+    });
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+    for (final (language, about, label) in [
+      ('en', 'About Selayu', 'Send feedback'),
+      ('am', 'ስለ ሰላዩ', 'አስተያየት ይላኩ'),
+    ]) {
+      await tester.pumpWidget(
+        SelayuApp(key: ValueKey(language), initialLocale: Locale(language)),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(about));
+      await tester.tap(find.text(about));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(label));
+      await tester.pumpAndSettle();
+      expect(
+        opened.last,
+        'https://selayu.eyubirhanu.site/feedback.html?lang=$language&v=1.3.0',
+      );
+    }
   });
 
   testWidgets('startup loads settings before showing the bilingual guide', (

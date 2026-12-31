@@ -1,24 +1,3 @@
-const store = {
-  get(key) { try { return localStorage.getItem(key); } catch { return null; } },
-  set(key, value) { try { localStorage.setItem(key, value); } catch { /* private mode */ } },
-};
-
-// Language
-const nodes = [...document.querySelectorAll('[data-am]')];
-nodes.forEach((n) => { n.dataset.en = n.textContent; });
-const switches = [...document.querySelectorAll('[data-lang]')];
-
-function setLanguage(lang) {
-  document.documentElement.lang = lang;
-  nodes.forEach((n) => { n.textContent = n.dataset[lang]; });
-  switches.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-}
-switches.forEach((b) => b.addEventListener('click', () => {
-  setLanguage(b.dataset.lang);
-  store.set('lang', b.dataset.lang);
-}));
-setLanguage(store.get('lang') ?? (navigator.language.startsWith('am') ? 'am' : 'en'));
-
 // The mascot says a secret word, then admits to being the spy.
 const spy = document.getElementById('spy');
 const say = document.getElementById('say');

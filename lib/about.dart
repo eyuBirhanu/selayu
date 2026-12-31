@@ -10,13 +10,18 @@ final _privacy = Uri.https(
   'eyubirhanu.github.io',
   '/selayu/privacy-policy.html',
 );
+Uri _feedback(String language, String? version) => Uri.https(
+  'selayu.eyubirhanu.site',
+  '/feedback.html',
+  {'lang': language, 'v': ?version},
+);
 final _linkedin = Uri.https('www.linkedin.com', '/in/eyu-birhanu/');
 
-Future<void> _openProfile(BuildContext context, Uri uri) async {
+Future<void> _openLink(BuildContext context, Uri uri) async {
   try {
     if (await launchUrl(uri, mode: LaunchMode.externalApplication)) return;
   } catch (error) {
-    debugPrint('Could not open developer profile: $error');
+    debugPrint('Could not open link: $error');
   }
   if (!context.mounted) return;
   await showDialog<void>(
@@ -70,6 +75,17 @@ Future<void> showSelayuAbout(BuildContext context) {
                   style: const TextStyle(color: muted),
                 ),
               ],
+              const SizedBox(height: 16),
+              FilledButton(
+                onPressed: () => _openLink(
+                  context,
+                  _feedback(
+                    Localizations.localeOf(context).languageCode,
+                    appVersion,
+                  ),
+                ),
+                child: Text(l10n.sendFeedback),
+              ),
               const SizedBox(height: 18),
               Text(l10n.developerCredit, style: heading(15)),
               const Text('Eyu Birhanu'),
@@ -78,11 +94,11 @@ Future<void> showSelayuAbout(BuildContext context) {
                 spacing: 8,
                 children: [
                   OutlinedButton(
-                    onPressed: () => _openProfile(context, _github),
+                    onPressed: () => _openLink(context, _github),
                     child: const Text('GitHub'),
                   ),
                   OutlinedButton(
-                    onPressed: () => _openProfile(context, _linkedin),
+                    onPressed: () => _openLink(context, _linkedin),
                     child: const Text('LinkedIn'),
                   ),
                 ],
@@ -91,7 +107,7 @@ Future<void> showSelayuAbout(BuildContext context) {
           ),
           actions: [
             TextButton(
-              onPressed: () => _openProfile(context, _privacy),
+              onPressed: () => _openLink(context, _privacy),
               child: Text(l10n.privacyPolicy),
             ),
             TextButton(
