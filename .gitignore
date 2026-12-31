@@ -61,3 +61,8 @@ app.*.map.json
 # Play Store build output
 /store/*.aab
 /store/raw/
+
+# Private notes and drafts
+/store/PLAY-STORE.md
+/store/data_safety.csv
+/promo/post.md
