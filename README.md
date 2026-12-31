@@ -54,6 +54,6 @@ The tests play full rounds, including one with 24 players, and check that every 
 | `lib/` | The game: rules, words, screens and translations |
 | `test/` | Tests for the rules and full rounds |
 | `docs/` | The [Selayu website](https://selayu.eyubirhanu.site/) |
-| `store/`, `promo/` | Google Play images and the promo video |
+| `store/`, `promo/` | Google Play images and the files that make the promo video |
 
 Made by [Eyu Birhanu](https://www.eyubirhanu.site).
