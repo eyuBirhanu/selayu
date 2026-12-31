@@ -4,14 +4,14 @@ Files in this folder:
 
 | File | Where it goes in Play Console |
 |---|---|
-| `Selayu-1.3.0.aab` | Testing / Production → Create release → App bundles |
+| `Selayu-1.3.1.aab` | Testing / Production → Create release → App bundles |
 | `icon-512.png` | Store listing → App icon (512×512) |
 | `listing/feature-graphic.png` | Store listing → Feature graphic (1024×500) |
 | `listing/en/phone-1.png` … `-8.png` | English listing → Phone screenshots (upload in order) |
 | `listing/en/tablet-1.png` … `-4.png` | English listing → 7-inch and 10-inch tablet screenshots |
 | `listing/am/…` | The same images for the Amharic listing |
 
-Package name: `com.eyubirhanu.selayu` (permanent). Version 1.3.0 (code 15). Target SDK 36, min SDK 24 (Android 7.0+).
+Package name: `com.eyubirhanu.selayu` (permanent). Version 1.3.1 (code 16). Target SDK 36, min SDK 24 (Android 7.0+).
 Signed with your upload key. Keep Play App Signing **on** (the default).
 
 ---
@@ -118,16 +118,16 @@ Production → Countries/regions: **Ethiopia**, plus the diaspora: United States
 
 ```
 <en-US>
-New design. The spy now gets a masked jebena card that is easy to recognise, and you can choose to show the spy the category.
+You can now send us feedback. Open About Selayu and tap Send feedback.
 </en-US>
 <am>
-አዲስ ገጽታ። የሰላዩ ካርድ አሁን በቀላሉ ይለያል፤ ከፈለጉም ለሰላዩ ምድቡን ማሳየት ይችላሉ።
+አሁን አስተያየት መላክ ይችላሉ። “ስለ ሰላዩ” የሚለውን ከፍተው “አስተያየት ይላኩ” የሚለውን ይንኩ።
 </am>
 ```
 
 ## 7. Closed test (12 testers, 14 days)
 
-1. Testing → Closed testing → Create track → upload `Selayu-1.3.0.aab`.
+1. Testing → Closed testing → Create track → upload `Selayu-1.3.1.aab`.
 2. Testers sign up at https://selayu.eyubirhanu.site/ and land in the private "Selayu tester sign-ups" sheet. Add each Gmail to the "Selayu Testers" email list, mark "Added to Play" in the sheet, then email them. Play doesn't tell them itself. Aim for 20 people, since some drop out.
 3. Each tester must open the opt-in link, accept, **install from Play**, and stay in the test for 14 days in a row. A copy from GitHub or Telegram must be uninstalled first.
 4. Message to share (Telegram / X):
