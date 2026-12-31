@@ -56,4 +56,8 @@ The tests play full rounds, including one with 24 players, and check that every 
 | `docs/` | The [Selayu website](https://selayu.eyubirhanu.site/) |
 | `store/`, `promo/` | Google Play images and the files that make the promo video |
 
+## Licence
+
+The code is under the [MIT licence](LICENSE). The Noto Sans Ethiopic font has its own [Open Font License](assets/fonts/OFL.txt).
+
 Made by [Eyu Birhanu](https://www.eyubirhanu.site).
